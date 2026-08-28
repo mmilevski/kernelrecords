@@ -1,0 +1,12 @@
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\bin\Debug\net8.0\KernelRecordsMVC.Domain.deps.json
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\bin\Debug\net8.0\KernelRecordsMVC.Domain.dll
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\bin\Debug\net8.0\KernelRecordsMVC.Domain.pdb
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.csproj.AssemblyReference.cache
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.AssemblyInfoInputs.cache
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.AssemblyInfo.cs
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.dll
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\refint\KernelRecordsMVC.Domain.dll
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\KernelRecordsMVC.Domain.pdb
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Domain\obj\Debug\net8.0\ref\KernelRecordsMVC.Domain.dll

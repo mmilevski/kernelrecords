@@ -1,0 +1,147 @@
+﻿@model KernelRecordsMVC.Models.Release
+
+<div class="row">
+
+    <div class="col-md-5">
+
+        <img src="@Model.CoverPhoto"
+             class="img-fluid rounded"
+             alt="@Model.Title" />
+
+    </div>
+
+
+    <div class="col-md-7">
+
+        <h1>@Model.Title</h1>
+
+        <p class="lead">
+            @Model.Genre
+        </p>
+
+        <p>
+            <strong>Record Label:</strong>
+            @Model.RecordLabel
+        </p>
+
+        <p>
+            <strong>Release Date:</strong>
+            @Model.ReleaseDate.ToString("MMMM dd, yyyy")
+        </p>
+
+
+        <h5>Artists</h5>
+
+        <p>
+
+            @string.Join(
+                ", ",
+                Model.ReleaseArtists
+                    .OrderBy(x => x.ReleaseOrdinal)
+                    .Select(x => x.Artist.ArtistName)
+            )
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<hr />
+
+
+<h2>Available Products</h2>
+
+<div class="row">
+
+@foreach (var product in Model.Products)
+{
+    <div class="col-md-4 mb-3">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h4>
+                    @product.Format
+                </h4>
+
+                <h5>
+                    $@product.Price
+                </h5>
+
+                <p>
+                    @product.ProductDescription
+                </p>
+
+
+                @if (product.Stock > 0)
+                {
+                    <p class="text-success">
+                        In stock: @product.Stock
+                    </p>
+
+                    <a asp-controller="Order"
+                       asp-action="AddProduct"
+                       asp-route-id="@product.ProductId"
+                       class="btn btn-success">
+
+                        Add to Cart
+
+                    </a>
+                }
+                else
+                {
+                    <p class="text-danger">
+                        Out of stock
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+</div>
+
+
+@if (Model.Album != null)
+{
+    <hr />
+
+    <h2>Track List</h2>
+
+    <ol>
+
+    @foreach (var albumSong in Model.Album.AlbumSongs
+        .OrderBy(x => x.SongId))
+    {
+        <li>
+
+            @albumSong.Song.SongName
+
+            <span class="text-muted">
+                (@albumSong.Song.SongDuration)
+            </span>
+
+        </li>
+    }
+
+    </ol>
+}
+
+
+@if (Model.SingleRelease != null)
+{
+    <hr />
+
+    <h2>Single</h2>
+
+    <p>
+        Duration:
+        @Model.SingleRelease.Duration
+    </p>
+}

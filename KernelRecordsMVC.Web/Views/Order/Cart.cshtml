@@ -1,0 +1,225 @@
+﻿@model KernelRecordsMVC.Application.ViewModels.CartViewModel
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>Your Cart</h1>
+
+    <a asp-controller="Release"
+       asp-action="Index"
+       class="btn btn-outline-primary">
+
+        Continue Shopping
+
+    </a>
+
+</div>
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+
+        @TempData["Error"]
+
+    </div>
+}
+
+
+@if (!Model.Items.Any())
+{
+    <div class="text-center py-5">
+
+        <h3>Your cart is empty.</h3>
+
+        <p class="text-muted">
+            Browse our releases and add something to your order.
+        </p>
+
+        <a asp-controller="Release"
+           asp-action="Index"
+           class="btn btn-primary">
+
+            Browse Releases
+
+        </a>
+
+    </div>
+
+    return;
+}
+
+
+<div class="table-responsive">
+
+    <table class="table align-middle">
+
+        <thead>
+
+        <tr>
+
+            <th>Release</th>
+
+            <th>Format</th>
+
+            <th>Price</th>
+
+            <th>Quantity</th>
+
+            <th>Total</th>
+
+            <th></th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+
+                <td>
+
+                    <a asp-controller="Release"
+                       asp-action="Details"
+                       asp-route-id="@item.ReleaseId">
+
+                        @item.ReleaseTitle
+
+                    </a>
+
+                </td>
+
+
+                <td>
+
+                    <span class="badge bg-secondary">
+
+                        @item.Format
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    $@item.Price.ToString("0.00")
+
+                </td>
+
+
+                <td>
+
+                    <form asp-action="UpdateQuantity"
+                          method="post"
+                          class="d-flex">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.ProductId" />
+
+                        <input type="number"
+                               name="quantity"
+                               value="@item.Quantity"
+                               min="1"
+                               max="@item.Stock"
+                               class="form-control"
+                               style="width:90px;" />
+
+                        <button type="submit"
+                                class="btn btn-outline-secondary ms-2">
+
+                            Update
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+
+                <td>
+
+                    <strong>
+
+                        $@item.Total.ToString("0.00")
+
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    <form asp-action="RemoveProduct"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.ProductId" />
+
+                        <button type="submit"
+                                class="btn btn-outline-danger">
+
+                            Remove
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<div class="row justify-content-end">
+
+    <div class="col-md-4">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h4>Order Summary</h4>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+
+                    <span>Total</span>
+
+                    <strong>
+                        $@Model.Total.ToString("0.00")
+                    </strong>
+
+                </div>
+
+
+                <a asp-action="Checkout"
+                   class="btn btn-success w-100 mt-3">
+
+                    Proceed to Checkout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,168 @@
+﻿@model KernelRecordsMVC.Application.ViewModels.CreateProductViewModel
+
+<h1>New Product</h1>
+
+<p class="text-muted">
+    Add a physical product format for an existing release.
+</p>
+
+<form asp-action="CreateProduct"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3">
+    </div>
+
+
+    <!-- RELEASE -->
+
+    <div class="mb-3">
+
+        <label asp-for="ReleaseId"
+               class="form-label">
+        </label>
+
+        <select asp-for="ReleaseId"
+                class="form-select">
+
+            <option value="">
+                -- Select Release --
+            </option>
+
+            @foreach (var release in ViewBag.Releases)
+            {
+                <option value="@release.ReleaseId">
+
+                    @release.Title
+                    (@release.ReleaseDate.ToString("yyyy"))
+
+                </option>
+            }
+
+        </select>
+
+        <span asp-validation-for="ReleaseId"
+              class="text-danger">
+        </span>
+
+    </div>
+
+
+    <!-- FORMAT -->
+
+    <div class="mb-3">
+
+        <label asp-for="Format"
+               class="form-label">
+        </label>
+
+        <select asp-for="Format"
+                asp-items="Html.GetEnumSelectList<KernelRecordsMVC.Domain.Enums.ProductFormat>()"
+                class="form-select">
+
+            <option value="">
+                -- Select Format --
+            </option>
+
+        </select>
+
+        <span asp-validation-for="Format"
+              class="text-danger">
+        </span>
+
+    </div>
+
+
+    <!-- PRICE -->
+
+    <div class="mb-3">
+
+        <label asp-for="Price"
+               class="form-label">
+        </label>
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+                $
+            </span>
+
+            <input asp-for="Price"
+                   class="form-control"
+                   step="0.01"/>
+
+        </div>
+
+        <span asp-validation-for="Price"
+              class="text-danger">
+        </span>
+
+    </div>
+
+
+    <!-- DESCRIPTION -->
+
+    <div class="mb-3">
+
+        <label asp-for="ProductDescription"
+               class="form-label">
+        </label>
+
+        <textarea asp-for="ProductDescription"
+                  class="form-control"
+                  rows="4">
+        </textarea>
+
+        <span asp-validation-for="ProductDescription"
+              class="text-danger">
+        </span>
+
+    </div>
+
+
+    <!-- STOCK -->
+
+    <div class="mb-3">
+
+        <label asp-for="Stock"
+               class="form-label">
+        </label>
+
+        <input asp-for="Stock"
+               type="number"
+               min="0"
+               class="form-control"/>
+
+        <span asp-validation-for="Stock"
+              class="text-danger">
+        </span>
+
+    </div>
+
+
+    <div class="d-flex gap-2">
+
+        <button type="submit"
+                class="btn btn-success">
+
+            Create Product
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </div>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial"/>
+}

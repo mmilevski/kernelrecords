@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="row mt-4">
+
+    <div class="col-md-6 mb-3">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h4>Products</h4>
+
+                <p>
+                    Create and modify products available
+                    in the music store.
+                </p>
+
+                <a asp-action="Products"
+                   class="btn btn-primary">
+
+                    Manage Products
+
+                </a>
+
+                <a asp-action="CreateProduct"
+                   class="btn btn-success">
+
+                    New Product
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

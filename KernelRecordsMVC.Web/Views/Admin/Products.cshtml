@@ -1,0 +1,131 @@
+﻿@model IEnumerable<KernelRecordsMVC.Models.Product>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1>Product Management</h1>
+
+        <p class="text-muted">
+            Create and modify products in the store.
+        </p>
+
+    </div>
+
+
+    <a asp-action="CreateProduct"
+       class="btn btn-success">
+
+        + New Product
+
+    </a>
+
+</div>
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+
+        @TempData["Success"]
+
+    </div>
+}
+
+
+<div class="table-responsive">
+
+    <table class="table table-hover align-middle">
+
+        <thead>
+
+        <tr>
+
+            <th>Release</th>
+
+            <th>Format</th>
+
+            <th>Price</th>
+
+            <th>Stock</th>
+
+            <th></th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        @foreach (var product in Model)
+        {
+            <tr>
+
+                <td>
+
+                    <strong>
+                        @product.Release.Title
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    <span class="badge bg-secondary">
+
+                        @product.Format
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    $@product.Price.ToString("0.00")
+
+                </td>
+
+
+                <td>
+
+                    @if (product.Stock > 0)
+                    {
+                        <span class="text-success">
+
+                            @product.Stock
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">
+                            Out of stock
+                        </span>
+                    }
+
+                </td>
+
+
+                <td>
+
+                    <a asp-action="EditProduct"
+                       asp-route-id="@product.ProductId"
+                       class="btn btn-outline-primary">
+
+                        Modify
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>

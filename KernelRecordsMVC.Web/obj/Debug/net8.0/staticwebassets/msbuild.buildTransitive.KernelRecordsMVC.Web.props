@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\KernelRecordsMVC.Web.props" />
+</Project>
