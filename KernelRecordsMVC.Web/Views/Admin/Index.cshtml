@@ -12,9 +12,10 @@
 
         <div>
 
-            <span class="admin-eyebrow">
-                KERNEL RECORDS
-            </span>
+            <img src="~/images/logo.png"
+                 asp-append-version="true"
+                 alt="Kernel Records"
+                 class="admin-page-logo" />
 
             <h1>Admin Dashboard</h1>
 
@@ -246,6 +247,54 @@
                     <p>
                         Update pricing, inventory,
                         descriptions and discounts.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+            <a asp-action="Artists"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ♫
+                </div>
+
+                <div>
+
+                    <h3>Manage Artists</h3>
+
+                    <p>
+                        Create and edit artist profiles,
+                        descriptions and photos.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <a asp-action="Releases"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ◉
+                </div>
+
+                <div>
+
+                    <h3>Manage Releases</h3>
+
+                    <p>
+                        Browse and edit albums and singles
+                        in the catalog.
                     </p>
 
                 </div>

@@ -53,73 +53,91 @@ public class WishlistController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Add(long productId)
     {
-        var userId = GetUserId();
+        var sessionUserId =
+            HttpContext.Session.GetInt32("UserId");
 
-        if (userId == null)
+        if (!sessionUserId.HasValue)
         {
             return RedirectToAction(
                 "Login",
                 "Account");
         }
 
-        var product = _context.Products
-            .Include(p => p.Release)
-            .FirstOrDefault(p => p.ProductId == productId);
+        var userId =
+            (long)sessionUserId.Value;
+
+
+        var product =
+            _context.Products
+                .FirstOrDefault(p =>
+                    p.ProductId == productId);
 
         if (product == null)
             return NotFound();
 
 
-        // Find existing wishlist
-        var wishlist = _context.Wishlists
-            .Include(w => w.WishlistProducts)
-            .FirstOrDefault(w =>
-                w.UserId == userId.Value);
+        var wishlist =
+            _context.Wishlists
+                .FirstOrDefault(w =>
+                    w.UserId == userId);
 
 
-        // Create wishlist if user doesn't have one
+        // Create wishlist if user doesn't have one yet.
         if (wishlist == null)
         {
             wishlist = new Wishlist
             {
-                WishlistId = GetNextWishlistId(),
-                UserId = userId.Value
+                WishlistId =
+                    GetNextWishlistId(),
+
+                UserId =
+                    userId
             };
 
-            _context.Wishlists.Add(wishlist);
+
+            _context.Wishlists.Add(
+                wishlist);
+
             _context.SaveChanges();
         }
 
 
-        // Check if product is already there
-        var alreadyExists = wishlist.WishlistProducts
-            .Any(x => x.ProductId == productId);
+        // Prevent duplicate product.
+        var alreadyExists =
+            _context.WishlistProducts
+                .Any(wp =>
+                    wp.WishlistId ==
+                    wishlist.WishlistId &&
+                    wp.ProductId ==
+                    productId);
+
 
         if (!alreadyExists)
         {
-            var wishlistProduct = new WishlistProduct
-            {
-                WishlistId = wishlist.WishlistId,
-                ProductId = productId,
-                AddedAt = DateTime.Today
-            };
+            var wishlistProduct =
+                new WishlistProduct
+                {
+                    WishlistId =
+                        wishlist.WishlistId,
 
-            _context.WishlistProducts.Add(wishlistProduct);
+                    ProductId =
+                        productId
+                };
+
+
+            _context.WishlistProducts.Add(
+                wishlistProduct);
+
             _context.SaveChanges();
+        }
 
-            TempData["Success"] =
-                "Product added to your wishlist.";
-        }
-        else
-        {
-            TempData["Info"] =
-                "This product is already in your wishlist.";
-        }
+
+        TempData["Success"] =
+            "Product added to your wishlist.";
+
 
         return RedirectToAction(
-            "Details",
-            "Release",
-            new { id = product.ReleaseId });
+            nameof(Index));
     }
 
 

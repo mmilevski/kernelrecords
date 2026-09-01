@@ -67,6 +67,7 @@
 
                 </div>
 
+
                 <div>
 
                     <span>Released</span>
@@ -77,12 +78,15 @@
 
                 </div>
 
+
                 <div>
 
                     <span>Label</span>
 
                     <strong>
-                        @Model.RecordLabel
+                        @(string.IsNullOrWhiteSpace(Model.RecordLabel)
+                            ? "Independent"
+                            : Model.RecordLabel)
                     </strong>
 
                 </div>
@@ -101,7 +105,10 @@
                     @foreach (var artist in Model.ReleaseArtists
                         .OrderBy(x => x.ReleaseOrdinal))
                     {
-                        <span class="artist-tag">
+                        <a asp-controller="Artist"
+                           asp-action="Details"
+                           asp-route-id="@artist.ArtistId"
+                           class="artist-tag">
 
                             @artist.Artist.ArtistName
 
@@ -112,7 +119,7 @@
                                 </span>
                             }
 
-                        </span>
+                        </a>
                     }
 
                 </div>
@@ -172,6 +179,7 @@
                                 @product.Format
                             </span>
 
+
                             @if (product.Stock > 0)
                             {
                                 <span class="product-stock available">
@@ -202,6 +210,8 @@
                         {
                             <div class="product-actions">
 
+                                <!-- ADD TO CART -->
+
                                 <a asp-controller="Order"
                                    asp-action="AddProduct"
                                    asp-route-id="@product.ProductId"
@@ -211,14 +221,27 @@
 
                                 </a>
 
-                                <a asp-controller="Wishlist"
-                                   asp-action="Add"
-                                   asp-route-productId="@product.ProductId"
-                                   class="store-button secondary">
 
-                                    ♡ Wishlist
+                                <!-- ADD TO WISHLIST -->
 
-                                </a>
+                                <form asp-controller="Wishlist"
+                                      asp-action="Add"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@product.ProductId" />
+
+                                    <button type="submit"
+                                            class="store-button secondary">
+
+                                        ♡ Wishlist
+
+                                    </button>
+
+                                </form>
 
                             </div>
                         }
@@ -226,14 +249,26 @@
                         {
                             <div class="product-actions">
 
-                                <a asp-controller="Wishlist"
-                                   asp-action="Add"
-                                   asp-route-productId="@product.ProductId"
-                                   class="store-button secondary full">
+                                <!-- OUT OF STOCK: WISHLIST ONLY -->
 
-                                    ♡ Add to Wishlist
+                                <form asp-controller="Wishlist"
+                                      asp-action="Add"
+                                      method="post">
 
-                                </a>
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@product.ProductId" />
+
+                                    <button type="submit"
+                                            class="store-button secondary full">
+
+                                        ♡ Add to Wishlist
+
+                                    </button>
+
+                                </form>
 
                             </div>
                         }
@@ -276,53 +311,68 @@
             </div>
 
 
-            <ol class="track-list">
+            @if (!Model.Album.AlbumSongs.Any())
+            {
+                <div class="no-products">
+                    No tracks have been added to this album.
+                </div>
+            }
+            else
+            {
+                <ol class="track-list">
 
-                @{
-                    var trackNumber = 1;
-                }
+                    @{
+                        var trackNumber = 1;
+                    }
 
-                @foreach (var albumSong in Model.Album.AlbumSongs
-                    .OrderBy(x => x.SongId))
-                {
-                    <li class="track-row">
 
-                        <span class="track-number">
-                            @trackNumber.ToString("00")
-                        </span>
+                    @foreach (var albumSong in Model.Album.AlbumSongs
+                        .OrderBy(x => x.SongId))
+                    {
+                        <li class="track-row">
 
-                        <div class="track-main">
+                            <span class="track-number">
+                                @trackNumber.ToString("00")
+                            </span>
 
-                            <strong>
-                                @albumSong.Song.SongName
-                            </strong>
 
-                            @if (albumSong.Song.SongArtists.Any())
-                            {
-                                <div class="song-artists">
+                            <div class="track-main">
 
-                                    @string.Join(
-                                        ", ",
-                                        albumSong.Song.SongArtists
-                                            .OrderBy(x => x.SongOrdinal)
-                                            .Select(x => x.Artist.ArtistName)
-                                    )
+                                <strong>
+                                    @albumSong.Song.SongName
+                                </strong>
 
-                                </div>
-                            }
 
-                        </div>
+                                @if (albumSong.Song.SongArtists != null &&
+                                     albumSong.Song.SongArtists.Any())
+                                {
+                                    <div class="song-artists">
 
-                        <span class="track-duration">
-                            @albumSong.Song.SongDuration
-                        </span>
+                                        @string.Join(
+                                            ", ",
+                                            albumSong.Song.SongArtists
+                                                .OrderBy(x => x.SongOrdinal)
+                                                .Select(x =>
+                                                    x.Artist.ArtistName)
+                                        )
 
-                    </li>
+                                    </div>
+                                }
 
-                    trackNumber++;
-                }
+                            </div>
 
-            </ol>
+
+                            <span class="track-duration">
+                                @albumSong.Song.SongDuration
+                            </span>
+
+                        </li>
+
+                        trackNumber++;
+                    }
+
+                </ol>
+            }
 
         </section>
     }
@@ -366,6 +416,7 @@
                     </h2>
 
                 </div>
+
 
                 <div class="single-duration">
 

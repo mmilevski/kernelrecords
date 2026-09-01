@@ -1,0 +1,107 @@
+﻿@model KernelRecordsMVC.Application.ViewModels.CreateArtistViewModel
+
+@{
+    ViewData["Title"] = "Create Artist";
+}
+
+<div class="admin-page admin-form-page">
+
+    <div class="admin-header">
+
+        <div>
+
+            <a asp-action="Artists"
+               class="admin-back-link">
+                ← Artists
+            </a>
+
+            <span class="admin-eyebrow">
+                CATALOG MANAGEMENT
+            </span>
+
+            <h1>Create Artist</h1>
+
+            <p>
+                Add a new artist to the catalog.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form asp-action="CreateArtist"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="admin-validation">
+        </div>
+
+
+        <section class="admin-form-card">
+
+            <div class="admin-form-field">
+
+                <label asp-for="ArtistName"></label>
+
+                <input asp-for="ArtistName"
+                       placeholder="Artist name" />
+
+                <span asp-validation-for="ArtistName"
+                      class="admin-field-error">
+                </span>
+
+            </div>
+
+
+            <div class="admin-form-field">
+
+                <label asp-for="ArtistDescription"></label>
+
+                <textarea asp-for="ArtistDescription"
+                          rows="6"
+                          placeholder="Artist biography or description">
+                </textarea>
+
+                <span asp-validation-for="ArtistDescription"
+                      class="admin-field-error">
+                </span>
+
+            </div>
+
+
+            <div class="admin-form-field">
+
+                <label asp-for="ArtistPhoto"></label>
+
+                <input asp-for="ArtistPhoto"
+                       placeholder="https://..." />
+
+                <span asp-validation-for="ArtistPhoto"
+                      class="admin-field-error">
+                </span>
+
+            </div>
+
+
+            <div class="admin-form-actions">
+
+                <a asp-action="Artists"
+                   class="admin-button secondary">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="admin-button primary">
+                    Create Artist
+                </button>
+
+            </div>
+
+        </section>
+
+    </form>
+
+</div>

@@ -30,17 +30,14 @@
 
         <!-- LOGO -->
 
-        <a class="brand"
-           asp-controller="Home"
-           asp-action="Index">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="navbar-brand logo-brand">
 
-            <span class="brand-main">
-                KERNEL
-            </span>
-
-            <span class="brand-sub">
-                RECORDS
-            </span>
+            <img src="~/images/logo.png"
+                 asp-append-version="true"
+                 alt="Kernel Records"
+                 class="site-logo" />
 
         </a>
 

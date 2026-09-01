@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Z4AJGKSmCBMu/t74qsSYiHSw3hqm7Xo8YOImYZDzg10=",
+  "Hash": "7gsW+gT8+cbT2+Ae6+SqVsEGmq5ACNa9l9lpi54y2vU=",
   "Source": "KernelRecordsMVC.Web",
   "BasePath": "_content/KernelRecordsMVC.Web",
   "Mode": "Default",
@@ -91,6 +91,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "C:\\Users\\Marko\\RiderProjects\\KernelRecordsMVC\\KernelRecordsMVC.Web\\wwwroot\\images\\logo.png",
+      "SourceId": "KernelRecordsMVC.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Marko\\RiderProjects\\KernelRecordsMVC\\KernelRecordsMVC.Web\\wwwroot\\",
+      "BasePath": "_content/KernelRecordsMVC.Web",
+      "RelativePath": "images/logo.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\logo.png"
     },
     {
       "Identity": "C:\\Users\\Marko\\RiderProjects\\KernelRecordsMVC\\KernelRecordsMVC.Web\\wwwroot\\js\\site.js",

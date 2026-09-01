@@ -4138,3 +4138,848 @@ button {
   }
 
 }
+/* =========================================================
+   KERNEL RECORDS LOGO
+   ========================================================= */
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+
+  padding: 0;
+
+  text-decoration: none;
+}
+
+.site-logo {
+  display: block;
+
+  width: auto;
+  height: 72px;
+
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+
+  .site-logo {
+    height: 55px;
+  }
+
+}
+.admin-page-logo {
+  display: block;
+
+  width: auto;
+  height: 80px;
+
+  margin-bottom: 12px;
+
+  object-fit: contain;
+}
+.hero-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-logo-image {
+  width: min(520px, 90%);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transform: translate(55px, 55px);
+}
+
+/* =========================================================
+   ARTISTS
+   ========================================================= */
+
+.artist-page,
+.artist-details-page {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 55px 30px 80px;
+}
+
+.artist-page-header {
+  margin-bottom: 35px;
+}
+
+.artist-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #888;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.artist-page-header h1,
+.artist-details-info h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.artist-page-header p {
+  max-width: 600px;
+  margin-top: 15px;
+  color: #777;
+  line-height: 1.7;
+}
+
+/* Artist list: fixed 200 x 200 images */
+
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 200px);
+  gap: 24px;
+  align-items: start;
+  justify-content: start;
+}
+
+.artist-card {
+  width: 200px;
+  overflow: hidden;
+  display: block;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-4px);
+  border-color: #999;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.artist-card-image {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.artist-card-image img {
+  width: 200px;
+  height: 200px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.artist-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  color: white;
+  font-size: 40px;
+}
+
+.artist-card-image .artist-photo-placeholder {
+  width: 200px;
+  height: 200px;
+}
+
+.artist-photo-placeholder.large {
+  width: 200px;
+  height: 200px;
+  min-height: 0;
+  font-size: 60px;
+}
+
+.artist-card-body {
+  width: 200px;
+  padding: 16px;
+}
+
+.artist-card-body h2 {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.artist-card-body p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 15px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.artist-card-link {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Artist details: fixed 200 x 200 profile image */
+
+.artist-back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #555;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.artist-back-link:hover {
+  color: #111;
+}
+
+.artist-details-hero {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 45px;
+  align-items: center;
+}
+
+.artist-details-image {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eee;
+}
+
+.artist-details-image img {
+  width: 200px;
+  height: 200px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.artist-details-image .artist-photo-placeholder {
+  width: 200px;
+  height: 200px;
+}
+
+.artist-details-info {
+  min-width: 0;
+}
+
+.artist-details-info p {
+  max-width: 650px;
+  margin-top: 25px;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* Artist releases */
+
+.artist-release-section {
+  margin-top: 70px;
+}
+
+.artist-section-header {
+  margin-bottom: 25px;
+}
+
+.artist-section-header h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.artist-release-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.artist-release-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.artist-release-cover {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.artist-release-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.artist-release-cover .artist-photo-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.artist-release-body {
+  padding-top: 12px;
+}
+
+.artist-release-body h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.artist-release-body p,
+.artist-release-body span {
+  color: #888;
+  font-size: 11px;
+}
+
+.artist-empty {
+  padding: 30px;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  color: #777;
+}
+
+/* Artist responsive */
+
+@media (max-width: 800px) {
+  .artist-details-hero {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .artist-page,
+  .artist-details-page {
+    padding: 35px 18px 60px;
+  }
+
+  .artist-grid {
+    justify-content: center;
+  }
+
+  .artist-details-hero {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .artist-details-image {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 430px) {
+  .artist-grid {
+    grid-template-columns: 200px;
+  }
+}
+/* =========================================================
+   AUTH - LOGIN / REGISTER
+   ========================================================= */
+
+.auth-page {
+  width: 100%;
+  min-height: calc(100vh - 114px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 30px 80px;
+
+  background: #f5f5f3;
+}
+
+.auth-shell {
+  width: min(100%, 1050px);
+  min-height: 600px;
+
+  display: grid;
+  grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+  overflow: hidden;
+
+  background: white;
+
+  border: 1px solid #ddd;
+  border-radius: 14px;
+
+  box-shadow:
+          0 20px 55px rgba(0, 0, 0, 0.08);
+}
+
+.auth-shell-register {
+  width: min(100%, 1150px);
+}
+
+
+/* =========================================================
+   AUTH BRAND SIDE
+   ========================================================= */
+
+.auth-brand-panel {
+  position: relative;
+
+  min-height: 600px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 45px;
+
+  overflow: hidden;
+
+  background: #111;
+  color: white;
+}
+
+.auth-brand-panel::after {
+  content: "";
+
+  position: absolute;
+
+  width: 430px;
+  height: 430px;
+
+  right: -180px;
+  bottom: -190px;
+
+  border: 55px solid #1c1c1c;
+  border-radius: 50%;
+}
+
+.auth-logo-link {
+  position: relative;
+  z-index: 2;
+
+  width: fit-content;
+
+  display: block;
+}
+
+.auth-logo {
+  width: auto;
+  height: 85px;
+
+  display: block;
+
+  object-fit: contain;
+}
+
+.auth-brand-copy {
+  position: relative;
+  z-index: 2;
+
+  max-width: 390px;
+}
+
+.auth-eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #999;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.auth-brand-copy h1 {
+  max-width: 420px;
+
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: .95;
+
+  font-weight: 900;
+
+  letter-spacing: -3px;
+}
+
+.auth-brand-copy p {
+  max-width: 360px;
+
+  margin-top: 22px;
+
+  color: #aaa;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   AUTH FORM SIDE
+   ========================================================= */
+
+.auth-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 55px 65px;
+}
+
+.auth-form-header {
+  margin-bottom: 30px;
+}
+
+.auth-form-header h2 {
+  margin: 0;
+
+  color: #171717;
+
+  font-size: 38px;
+  font-weight: 900;
+
+  letter-spacing: -1.5px;
+}
+
+.auth-form-header p {
+  margin-top: 8px;
+
+  color: #777;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   AUTH FORM
+   ========================================================= */
+
+.auth-form {
+  width: 100%;
+}
+
+.auth-field {
+  min-width: 0;
+
+  margin-bottom: 20px;
+}
+
+.auth-field label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+  color: #444;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: .9px;
+  text-transform: uppercase;
+}
+
+.auth-optional {
+  color: #999;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: .5px;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 48px;
+
+  padding: 0 14px;
+
+  outline: none;
+
+  border: 1px solid #d3d3d3;
+  border-radius: 6px;
+
+  background: white;
+  color: #171717;
+
+  font-size: 13px;
+
+  transition:
+          border-color .2s ease,
+          box-shadow .2s ease,
+          background .2s ease;
+}
+
+.auth-field input::placeholder {
+  color: #aaa;
+}
+
+.auth-field input:focus {
+  border-color: #777;
+
+  box-shadow:
+          0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.auth-form-row {
+  display: grid;
+  grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+
+/* =========================================================
+   PASSWORD
+   ========================================================= */
+
+.auth-password-field {
+  position: relative;
+}
+
+.auth-password-field input {
+  padding-right: 65px;
+}
+
+.auth-password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 8px;
+
+  transform: translateY(-50%);
+
+  height: 32px;
+
+  padding: 0 9px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: #f0f0f0;
+  color: #555;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.auth-password-toggle:hover {
+  background: #ddd;
+  color: #171717;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.auth-field-error {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #a33;
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.auth-validation-summary {
+  margin-bottom: 20px;
+}
+
+.auth-validation-summary:empty {
+  display: none;
+}
+
+.auth-validation-summary ul {
+  margin: 0;
+
+  padding: 13px 15px 13px 32px;
+
+  background: #fff3f3;
+  color: #963c3c;
+
+  border: 1px solid #eccaca;
+  border-radius: 6px;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+
+.auth-submit {
+  width: 100%;
+  min-height: 50px;
+
+  margin-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #171717;
+  border-radius: 6px;
+
+  background: #171717;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  transition:
+          background .2s ease,
+          transform .2s ease;
+}
+
+.auth-submit:hover {
+  background: #333;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ACCOUNT SWITCH
+   ========================================================= */
+
+.auth-switch {
+  margin-top: 27px;
+  padding-top: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border-top: 1px solid #eee;
+
+  color: #777;
+
+  font-size: 11px;
+}
+
+.auth-switch a {
+  color: #171717;
+
+  font-weight: 900;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   AUTH RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .auth-shell,
+  .auth-shell-register {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+  }
+
+  .auth-brand-panel {
+    min-height: 290px;
+
+    padding: 35px;
+  }
+
+  .auth-logo {
+    height: 70px;
+  }
+
+  .auth-brand-copy h1 {
+    font-size: 42px;
+  }
+
+  .auth-brand-copy p {
+    margin-top: 14px;
+  }
+
+  .auth-form-panel {
+    padding: 45px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .auth-page {
+    padding: 25px 15px 50px;
+  }
+
+  .auth-shell,
+  .auth-shell-register {
+    border-radius: 10px;
+  }
+
+  .auth-brand-panel {
+    min-height: 250px;
+
+    padding: 27px;
+  }
+
+  .auth-logo {
+    height: 60px;
+  }
+
+  .auth-brand-copy h1 {
+    font-size: 36px;
+
+    letter-spacing: -2px;
+  }
+
+  .auth-brand-copy p {
+    font-size: 12px;
+  }
+
+  .auth-form-panel {
+    padding: 32px 24px;
+  }
+
+  .auth-form-header h2 {
+    font-size: 32px;
+  }
+
+  .auth-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .auth-switch {
+    flex-direction: column;
+  }
+
+}
