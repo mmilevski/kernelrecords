@@ -1,13 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace KernelRecordsMVC.Controllers;
-
+﻿using KernelRecordsMVC.Application.ViewModels;
+using KernelRecordsMVC.Domain.Enums;
+using KernelRecordsMVC.Infrastructure.Data;
+using KernelRecordsMVC.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using KernelRecordsMVC.Data;
-using KernelRecordsMVC.Models;
-using KernelRecordsMVC.Domain.Enums;
-using KernelRecordsMVC.Application.ViewModels;
+
+namespace KernelRecordsMVC.Web.Controllers;
 
 public class OrderController : Controller
 {
@@ -66,19 +64,11 @@ public class OrderController : Controller
         {
             order = new Order
             {
-                OrderId = GetNextOrderId(),
                 UserId = userId.Value,
-
-                // The actual payment method will be
-                // selected during checkout.
                 PaymentMethod = PaymentMethodType.CARD,
-
                 PurchaseDate = DateTime.Today,
-
                 PointsEarned = 0,
-
                 PointsUsed = null,
-
                 Status = OrderStatusType.PENDING
             };
 
@@ -112,6 +102,31 @@ public class OrderController : Controller
         }
         else
         {
+            var discount = _context.ModificationProducts
+                .Include(mp => mp.Modification)
+                .Where(mp =>
+                    mp.ProductId == product.ProductId &&
+                    mp.Modification.TypeOfModification ==
+                    ModificationType.DISCOUNT &&
+                    mp.Modification.Discount.HasValue &&
+                    mp.Modification.Discount.Value > 0)
+                .Select(mp => mp.Modification)
+                .OrderByDescending(m => m.DateModified)
+                .FirstOrDefault();
+
+            var priceAtPurchase = product.Price;
+
+            if (discount != null)
+            {
+                priceAtPurchase =
+                    product.Price -
+                    (product.Price * discount.Discount!.Value / 100m);
+
+                priceAtPurchase = Math.Round(
+                    priceAtPurchase,
+                    2);
+            }
+
             var orderProduct = new OrderProduct
             {
                 OrderId = order.OrderId,
@@ -185,7 +200,9 @@ public class OrderController : Controller
                         op.Quantity,
 
                     Stock =
-                        op.Product.Stock
+                        op.Product.Stock,
+                    
+                    CoverPhoto = op.Product.Release.CoverPhoto
                 })
                 .ToList();
         }
@@ -293,26 +310,11 @@ public class OrderController : Controller
 
     private long? GetUserId()
     {
-        var value =
-            HttpContext.Session.GetString("UserId");
+        var userId = HttpContext.Session.GetInt32("UserId");
 
-        if (long.TryParse(value, out var userId))
-            return userId;
+        if (userId.HasValue)
+            return userId.Value;
 
         return null;
-    }
-
-
-    // ==========================================
-    // ORDER ID
-    // ==========================================
-
-    private long GetNextOrderId()
-    {
-        var maxId = _context.Orders
-            .Select(x => (long?)x.OrderId)
-            .Max();
-
-        return (maxId ?? 0) + 1;
     }
 }

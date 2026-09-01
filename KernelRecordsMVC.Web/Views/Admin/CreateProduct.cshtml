@@ -1,168 +1,284 @@
 ﻿@model KernelRecordsMVC.Application.ViewModels.CreateProductViewModel
 
-<h1>New Product</h1>
+@{
+    ViewData["Title"] = "New Product";
+}
 
-<p class="text-muted">
-    Add a physical product format for an existing release.
-</p>
+<div class="admin-page admin-form-page">
 
-<form asp-action="CreateProduct"
-      method="post">
+    <!-- HEADER -->
 
-    @Html.AntiForgeryToken()
+    <div class="admin-header">
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger mb-3">
-    </div>
+        <div>
 
+            <a asp-action="Products"
+               class="admin-back-link">
 
-    <!-- RELEASE -->
+                ← Products
 
-    <div class="mb-3">
+            </a>
 
-        <label asp-for="ReleaseId"
-               class="form-label">
-        </label>
-
-        <select asp-for="ReleaseId"
-                class="form-select">
-
-            <option value="">
-                -- Select Release --
-            </option>
-
-            @foreach (var release in ViewBag.Releases)
-            {
-                <option value="@release.ReleaseId">
-
-                    @release.Title
-                    (@release.ReleaseDate.ToString("yyyy"))
-
-                </option>
-            }
-
-        </select>
-
-        <span asp-validation-for="ReleaseId"
-              class="text-danger">
-        </span>
-
-    </div>
-
-
-    <!-- FORMAT -->
-
-    <div class="mb-3">
-
-        <label asp-for="Format"
-               class="form-label">
-        </label>
-
-        <select asp-for="Format"
-                asp-items="Html.GetEnumSelectList<KernelRecordsMVC.Domain.Enums.ProductFormat>()"
-                class="form-select">
-
-            <option value="">
-                -- Select Format --
-            </option>
-
-        </select>
-
-        <span asp-validation-for="Format"
-              class="text-danger">
-        </span>
-
-    </div>
-
-
-    <!-- PRICE -->
-
-    <div class="mb-3">
-
-        <label asp-for="Price"
-               class="form-label">
-        </label>
-
-        <div class="input-group">
-
-            <span class="input-group-text">
-                $
+            <span class="admin-eyebrow">
+                INVENTORY
             </span>
 
-            <input asp-for="Price"
-                   class="form-control"
-                   step="0.01"/>
+            <h1>New Product</h1>
+
+            <p>
+                Add a new physical format to an existing release.
+            </p>
 
         </div>
 
-        <span asp-validation-for="Price"
-              class="text-danger">
-        </span>
-
     </div>
 
 
-    <!-- DESCRIPTION -->
+    <div class="admin-form-layout">
 
-    <div class="mb-3">
 
-        <label asp-for="ProductDescription"
-               class="form-label">
-        </label>
+        <!-- =================================================
+             FORM
+             ================================================= -->
 
-        <textarea asp-for="ProductDescription"
-                  class="form-control"
-                  rows="4">
-        </textarea>
+        <section class="admin-form-card">
 
-        <span asp-validation-for="ProductDescription"
-              class="text-danger">
-        </span>
+            <div class="admin-form-card-header">
+
+                <span class="admin-eyebrow">
+                    PRODUCT INFORMATION
+                </span>
+
+                <h2>Product Details</h2>
+
+            </div>
+
+
+            <form asp-action="CreateProduct"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+
+                <div asp-validation-summary="ModelOnly"
+                     class="admin-validation">
+                </div>
+
+
+                <!-- RELEASE -->
+
+                <div class="admin-form-field">
+
+                    <label asp-for="ReleaseId">
+                        Release
+                    </label>
+
+                    <select asp-for="ReleaseId">
+
+                        <option value="">
+                            Select a release
+                        </option>
+
+                        @foreach (var release in ViewBag.Releases)
+                        {
+                            <option value="@release.ReleaseId">
+
+                                @release.Title
+                                (@release.ReleaseDate.ToString("yyyy"))
+
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="ReleaseId"
+                          class="admin-field-error">
+                    </span>
+
+                    <small>
+                        Select the release this physical
+                        product belongs to.
+                    </small>
+
+                </div>
+
+
+                <div class="admin-form-row">
+
+
+                    <!-- FORMAT -->
+
+                    <div class="admin-form-field">
+
+                        <label asp-for="Format">
+                            Format
+                        </label>
+
+                        <select asp-for="Format"
+                                asp-items="Html.GetEnumSelectList<KernelRecordsMVC.Domain.Enums.ProductFormat>()">
+
+                            <option value="">
+                                Select format
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Format"
+                              class="admin-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <div class="admin-form-field">
+
+                        <label asp-for="Price">
+                            Price
+                        </label>
+
+                        <div class="admin-input-prefix">
+
+                            <span>$</span>
+
+                            <input asp-for="Price"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
+                        </div>
+
+                        <span asp-validation-for="Price"
+                              class="admin-field-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STOCK -->
+
+                <div class="admin-form-field">
+
+                    <label asp-for="Stock">
+                        Initial Stock
+                    </label>
+
+                    <input asp-for="Stock"
+                           type="number"
+                           min="0"
+                           placeholder="0" />
+
+                    <span asp-validation-for="Stock"
+                          class="admin-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="admin-form-field">
+
+                    <label asp-for="ProductDescription">
+                        Product Description
+                    </label>
+
+                    <textarea asp-for="ProductDescription"
+                              rows="5"
+                              placeholder="Describe this physical edition..."></textarea>
+
+                    <span asp-validation-for="ProductDescription"
+                          class="admin-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="admin-form-actions">
+
+                    <button type="submit"
+                            class="admin-button primary">
+
+                        Create Product
+
+                    </button>
+
+
+                    <a asp-action="Products"
+                       class="admin-button secondary">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             SIDE INFO
+             ================================================= -->
+
+        <aside class="admin-help-card">
+
+            <span class="admin-eyebrow">
+                PRODUCT CREATION
+            </span>
+
+            <h3>Before you create</h3>
+
+            <div class="admin-help-item">
+
+                <strong>01</strong>
+
+                <p>
+                    A release can only have one product
+                    for each physical format.
+                </p>
+
+            </div>
+
+
+            <div class="admin-help-item">
+
+                <strong>02</strong>
+
+                <p>
+                    Stock can be updated later from
+                    Product Management.
+                </p>
+
+            </div>
+
+
+            <div class="admin-help-item">
+
+                <strong>03</strong>
+
+                <p>
+                    Creating the product will automatically
+                    create a modification record.
+                </p>
+
+            </div>
+
+        </aside>
 
     </div>
 
+</div>
 
-    <!-- STOCK -->
-
-    <div class="mb-3">
-
-        <label asp-for="Stock"
-               class="form-label">
-        </label>
-
-        <input asp-for="Stock"
-               type="number"
-               min="0"
-               class="form-control"/>
-
-        <span asp-validation-for="Stock"
-              class="text-danger">
-        </span>
-
-    </div>
-
-
-    <div class="d-flex gap-2">
-
-        <button type="submit"
-                class="btn btn-success">
-
-            Create Product
-
-        </button>
-
-        <a asp-action="Index"
-           class="btn btn-secondary">
-
-            Cancel
-
-        </a>
-
-    </div>
-
-</form>
 
 @section Scripts
 {
-    <partial name="_ValidationScriptsPartial"/>
+    <partial name="_ValidationScriptsPartial" />
 }

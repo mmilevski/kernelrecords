@@ -1,148 +1,344 @@
 ﻿@model IEnumerable<KernelRecordsMVC.Models.Release>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+@{
+    ViewData["Title"] = "Browse Releases";
+}
 
-    <div>
-        <h1>Music Store</h1>
-        <p class="text-muted">
-            Browse CDs, vinyl records and cassettes.
-        </p>
-    </div>
+<div class="releases-page">
 
-</div>
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
 
+    <div class="releases-header">
 
-<!-- SEARCH -->
+        <div>
+            <span class="page-eyebrow">KERNEL RECORDS</span>
 
-<form asp-action="Index"
-      method="get"
-      class="row g-2 mb-4">
+            <h1>Browse Releases</h1>
 
-    <div class="col-md-6">
+            <p>
+                Explore vinyl, CDs and cassettes from our collection.
+            </p>
+        </div>
 
-        <input type="text"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Search releases..." />
-
-    </div>
-
-
-    <div class="col-md-3">
-
-        <select name="genre"
-                class="form-select">
-
-            <option value="">
-                All genres
-            </option>
-
-            @foreach (var genre in ViewBag.Genres)
-            {
-                <option value="@genre"
-                        selected="@(ViewBag.Genre == genre)">
-
-                    @genre
-
-                </option>
-            }
-
-        </select>
-
-    </div>
-
-
-    <div class="col-md-3">
-
-        <button type="submit"
-                class="btn btn-primary w-100">
-
-            Search
-
-        </button>
-
-    </div>
-
-</form>
-
-
-<!-- RELEASES -->
-
-<div class="row">
-
-@foreach (var release in Model)
-{
-    <div class="col-md-4 mb-4">
-
-        <div class="card h-100 shadow-sm">
-
-            @if (!string.IsNullOrEmpty(release.CoverPhoto))
-            {
-                <img src="@release.CoverPhoto"
-                     class="card-img-top"
-                     style="height:300px; object-fit:cover;"
-                     alt="@release.Title" />
-            }
-
-            <div class="card-body">
-
-                <h4 class="card-title">
-                    @release.Title
-                </h4>
-
-                <p class="text-muted mb-1">
-                    @release.Genre
-                </p>
-
-                <p class="small">
-                    @release.ReleaseDate.ToString("yyyy")
-                </p>
-
-
-                <!-- ARTISTS -->
-
-                <p>
-
-                    @string.Join(
-                        ", ",
-                        release.ReleaseArtists
-                            .OrderBy(x => x.ReleaseOrdinal)
-                            .Select(x => x.Artist.ArtistName)
-                    )
-
-                </p>
-
-
-                <!-- AVAILABLE FORMATS -->
-
-                <div class="mb-3">
-
-                    @foreach (var product in release.Products)
-                    {
-                        <span class="badge bg-secondary me-1">
-
-                            @product.Format
-
-                        </span>
-                    }
-
-                </div>
-
-
-                <a asp-action="Details"
-                   asp-route-id="@release.ReleaseId"
-                   class="btn btn-primary">
-
-                    View Release
-
-                </a>
-
-            </div>
-
+        <div class="release-count">
+            @Model.Count() releases
         </div>
 
     </div>
-}
+
+
+    <!-- =====================================================
+         FILTERS
+         ===================================================== -->
+
+    <form asp-action="Index"
+          method="get"
+          class="release-filters">
+
+        <div class="filter-search">
+
+            <label>Search</label>
+
+            <input type="text"
+                   name="search"
+                   value="@ViewBag.Search"
+                   placeholder="Search by title or artist..." />
+
+        </div>
+
+
+        <div>
+
+            <label>Genre</label>
+
+            <select name="genre">
+
+                <option value="">All Genres</option>
+
+                @foreach (var item in ViewBag.Genres)
+                {
+                    <option value="@item"
+                            selected="@(ViewBag.Genre == item ? "selected" : null)">
+                        @item
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Format</label>
+
+            <select name="format">
+
+                <option value="">All Formats</option>
+
+                @foreach (var item in ViewBag.Formats)
+                {
+                    <option value="@item"
+                            selected="@(ViewBag.Format == item ? "selected" : null)">
+                        @item
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Type</label>
+
+            <select name="type">
+
+                <option value="">All Types</option>
+
+                <option value="Album"
+                        selected="@(ViewBag.Type == "Album" ? "selected" : null)">
+                    Album
+                </option>
+
+                <option value="Single"
+                        selected="@(ViewBag.Type == "Single" ? "selected" : null)">
+                    Single
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Sort</label>
+
+            <select name="sort">
+
+                <option value="">Title A–Z</option>
+
+                <option value="titleDesc"
+                        selected="@(ViewBag.Sort == "titleDesc" ? "selected" : null)">
+                    Title Z–A
+                </option>
+
+                <option value="newest"
+                        selected="@(ViewBag.Sort == "newest" ? "selected" : null)">
+                    Newest
+                </option>
+
+                <option value="oldest"
+                        selected="@(ViewBag.Sort == "oldest" ? "selected" : null)">
+                    Oldest
+                </option>
+
+                <option value="format"
+                        selected="@(ViewBag.Sort == "format" ? "selected" : null)">
+                    Format
+                </option>
+
+                <option value="priceAsc"
+                        selected="@(ViewBag.Sort == "priceAsc" ? "selected" : null)">
+                    Price: Low to High
+                </option>
+
+                <option value="priceDesc"
+                        selected="@(ViewBag.Sort == "priceDesc" ? "selected" : null)">
+                    Price: High to Low
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="filter-button">
+
+            <button type="submit"
+                    class="store-button primary">
+
+                Apply Filters
+
+            </button>
+
+        </div>
+
+
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string) ||
+             !string.IsNullOrWhiteSpace(ViewBag.Genre as string) ||
+             !string.IsNullOrWhiteSpace(ViewBag.Format as string) ||
+             !string.IsNullOrWhiteSpace(ViewBag.Type as string) ||
+             !string.IsNullOrWhiteSpace(ViewBag.Sort as string))
+        {
+            <div class="clear-filter">
+
+                <a asp-action="Index">
+                    Clear all filters
+                </a>
+
+            </div>
+        }
+
+    </form>
+
+
+    <!-- =====================================================
+         RELEASE GRID
+         ===================================================== -->
+
+    @if (!Model.Any())
+    {
+        <div class="empty-store">
+
+            <div class="empty-store-icon">
+                ♪
+            </div>
+
+            <h2>No releases found</h2>
+
+            <p>
+                Try changing your search or filters.
+            </p>
+
+            <a asp-action="Index"
+               class="store-button primary">
+                View All Releases
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="release-grid">
+
+            @foreach (var release in Model)
+            {
+                var isAlbum = release.Album != null;
+                var isSingle = release.SingleRelease != null;
+
+                var releaseType =
+                    isAlbum ? "ALBUM" :
+                    isSingle ? "SINGLE" :
+                    "RELEASE";
+
+                var artists = string.Join(
+                    ", ",
+                    release.ReleaseArtists
+                        .OrderBy(x => x.ReleaseOrdinal)
+                        .Select(x => x.Artist.ArtistName)
+                );
+
+                var lowestPrice = release.Products
+                    .Select(x => (decimal?)x.Price)
+                    .Min();
+
+                <article class="release-card">
+
+                    <a asp-action="Details"
+                       asp-route-id="@release.ReleaseId"
+                       class="release-card-cover">
+
+                        @if (!string.IsNullOrWhiteSpace(release.CoverPhoto))
+                        {
+                            <img src="@release.CoverPhoto"
+                                 alt="@release.Title" />
+                        }
+                        else
+                        {
+                            <div class="release-no-cover">
+                                <span>♪</span>
+                            </div>
+                        }
+
+                        <span class="release-type-badge">
+                            @releaseType
+                        </span>
+
+                    </a>
+
+
+                    <div class="release-card-body">
+
+                        <div class="release-card-meta">
+
+                            <span>
+                                @release.Genre
+                            </span>
+
+                            <span>
+                                @release.ReleaseDate.ToString("yyyy")
+                            </span>
+
+                        </div>
+
+
+                        <h2>
+
+                            <a asp-action="Details"
+                               asp-route-id="@release.ReleaseId">
+
+                                @release.Title
+
+                            </a>
+
+                        </h2>
+
+
+                        <p class="release-card-artist">
+
+                            @artists
+
+                        </p>
+
+
+                        <div class="format-list">
+
+                            @foreach (var product in release.Products
+                                .GroupBy(x => x.Format)
+                                .Select(x => x.First()))
+                            {
+                                <span class="format-pill">
+                                    @product.Format
+                                </span>
+                            }
+
+                        </div>
+
+
+                        <div class="release-card-bottom">
+
+                            <div class="release-starting">
+
+                                Starting at
+
+                                <strong>
+                                    @(lowestPrice?.ToString("C") ?? "N/A")
+                                </strong>
+
+                            </div>
+
+
+                            <a asp-action="Details"
+                               asp-route-id="@release.ReleaseId"
+                               class="store-button primary small">
+
+                                View
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
 
 </div>

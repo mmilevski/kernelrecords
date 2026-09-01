@@ -1,49 +1,682 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - KernelRecordsMVC</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/KernelRecordsMVC.styles.css" asp-append-version="true"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+<title>@ViewData["Title"] - Kernel Records</title>
+
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+
 </head>
+
 <body>
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">KernelRecordsMVC</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                    </li>
-                </ul>
+
+<header class="site-header">
+
+
+<!-- =====================================================
+     MAIN NAVBAR
+     ===================================================== -->
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <!-- LOGO -->
+
+        <a class="brand"
+           asp-controller="Home"
+           asp-action="Index">
+
+            <span class="brand-main">
+                KERNEL
+            </span>
+
+            <span class="brand-sub">
+                RECORDS
+            </span>
+
+        </a>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button class="mobile-menu-button"
+                type="button"
+                aria-label="Toggle navigation"
+                onclick="toggleMobileMenu()">
+
+            ☰
+
+        </button>
+
+
+        <!-- NAVBAR CONTENT -->
+
+        <div class="navbar-content"
+             id="navbarContent">
+
+
+            <!-- =================================================
+                 MAIN NAVIGATION
+                 ================================================= -->
+
+            <ul class="nav-links">
+
+                <!-- Browse -->
+
+                <li>
+
+                    <a asp-controller="Release"
+                       asp-action="Index">
+
+                        Browse
+
+                    </a>
+
+                </li>
+
+
+                <!-- Top Sellers -->
+
+                <li>
+
+                    <a asp-controller="TopSellers"
+                       asp-action="Index">
+
+                        Top Sellers
+
+                    </a>
+
+                </li>
+
+
+                <!-- Artists -->
+
+                <li>
+
+                    <a asp-controller="Artist"
+                       asp-action="Index">
+
+                        Artists
+
+                    </a>
+
+                </li>
+
+
+                <!-- Genres -->
+
+                <li class="nav-dropdown">
+
+                    <a href="#"
+                       class="dropdown-toggle">
+
+                        Genres
+
+                        <span class="arrow">
+                            ⌄
+                        </span>
+
+                    </a>
+
+
+                    <div class="dropdown-menu">
+
+                        <a asp-controller="Release"
+                           asp-action="Index"
+                           asp-route-genre="Rock">
+
+                            Rock
+
+                        </a>
+
+                        <a asp-controller="Release"
+                           asp-action="Index"
+                           asp-route-genre="Pop">
+
+                            Pop
+
+                        </a>
+
+                        <a asp-controller="Release"
+                           asp-action="Index"
+                           asp-route-genre="Hip-Hop">
+
+                            Hip-Hop
+
+                        </a>
+
+                        <a asp-controller="Release"
+                           asp-action="Index"
+                           asp-route-genre="Jazz">
+
+                            Jazz
+
+                        </a>
+
+                        <a asp-controller="Release"
+                           asp-action="Index"
+                           asp-route-genre="Electronic">
+
+                            Electronic
+
+                        </a>
+
+                        <a asp-controller="Release"
+                           asp-action="Index">
+
+                            All Genres
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+
+                <!-- Sale -->
+
+                <li>
+
+                    <a asp-controller="Sale"
+                       asp-action="Index"
+                       class="nav-sale">
+
+                        Sale
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <!-- =================================================
+                 SEARCH
+                 ================================================= -->
+
+            <form class="navbar-search"
+                  asp-controller="Release"
+                  asp-action="Index"
+                  method="get">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Search releases..."
+                       autocomplete="off" />
+
+                <button type="submit"
+                        aria-label="Search">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <!-- =================================================
+                 RIGHT SIDE ACTIONS
+                 ================================================= -->
+
+            <div class="navbar-actions">
+
+
+                <!-- =================================================
+                     WISHLIST
+                     ================================================= -->
+
+                <a class="nav-icon"
+                   asp-controller="Wishlist"
+                   asp-action="Index"
+                   title="Wishlist">
+
+                    <span class="icon">
+                        ♡
+                    </span>
+
+                    <span class="icon-label">
+                        Wishlist
+                    </span>
+
+                </a>
+
+
+                <!-- =================================================
+                     CART
+                     ================================================= -->
+
+                <a class="nav-icon"
+                   asp-controller="Order"
+                   asp-action="Cart"
+                   title="Shopping Cart">
+
+                    <span class="icon cart-icon">
+                        🛒
+                    </span>
+
+                    <span class="icon-label">
+                        Cart
+                    </span>
+
+                </a>
+
+
+                <!-- =================================================
+                     ACCOUNT
+                     ================================================= -->
+
+                @if (Context.Session.GetInt32("UserId") != null)
+                {
+
+                    <!-- LOGGED IN -->
+
+                    <div class="account-dropdown">
+
+
+                        <button class="account-button"
+                                type="button">
+
+                            <span class="user-icon">
+                                ●
+                            </span>
+
+                            <span class="account-name">
+
+                                @Context.Session.GetString("Username")
+
+                            </span>
+
+                            <span class="arrow">
+                                ⌄
+                            </span>
+
+                        </button>
+
+
+                        <!-- ACCOUNT MENU -->
+
+                        <div class="account-menu">
+
+
+                            <!-- PROFILE -->
+
+                            <a asp-controller="Account"
+                               asp-action="Profile">
+
+                                <span>
+                                    👤
+                                </span>
+
+                                My Profile
+
+                            </a>
+
+
+                            <!-- ORDERS -->
+
+                            <a asp-controller="Order"
+                               asp-action="Cart">
+
+                                <span>
+                                    📦
+                                </span>
+
+                                My Orders
+
+                            </a>
+
+
+                            <!-- WISHLIST -->
+
+                            <a asp-controller="Wishlist"
+                               asp-action="Index">
+
+                                <span>
+                                    ♡
+                                </span>
+
+                                My Wishlist
+
+                            </a>
+
+
+                            <!-- ADMIN -->
+
+                            @if (Context.Session.GetString("Role") == "Admin")
+                            {
+
+                                <div class="menu-divider"></div>
+
+
+                                <a asp-controller="Admin"
+                                   asp-action="Index"
+                                   class="admin-link">
+
+                                    <span>
+                                        ⚙
+                                    </span>
+
+                                    Admin Dashboard
+
+                                </a>
+
+                            }
+
+
+                            <div class="menu-divider"></div>
+
+
+                            <!-- LOGOUT -->
+
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="logout-button">
+
+                                    <span>↪</span>
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </div>
+
+                }
+                else
+                {
+
+                    <!-- =================================================
+                         NOT LOGGED IN
+                         ================================================= -->
+
+                    <div class="auth-buttons">
+
+
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="login-button">
+
+                            Login
+
+                        </a>
+
+
+                        <a asp-controller="Account"
+                           asp-action="Register"
+                           class="register-button">
+
+                            Register
+
+                        </a>
+
+
+                    </div>
+
+                }
+
             </div>
+
         </div>
-    </nav>
-</header>
-<div class="container">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     ANNOUNCEMENT BAR
+     ===================================================== -->
+
+<div class="announcement-bar">
+
+    <span>
+        FREE SHIPPING ON ORDERS OVER €50
+    </span>
+
+    <span class="announcement-separator">
+        •
+    </span>
+
+    <span>
+        NEW VINYL EVERY WEEK
+    </span>
+
 </div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2026 - KernelRecordsMVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+</header>
+
+<!-- =========================================================
+     MAIN CONTENT
+     ========================================================= -->
+
+<main class="main-content">
+
+
+@RenderBody()
+
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="site-footer">
+
+
+<div class="footer-container">
+
+
+    <!-- BRAND -->
+
+    <div class="footer-brand">
+
+        <div class="footer-logo">
+            KERNEL RECORDS
+        </div>
+
+        <p>
+            Your destination for vinyl, CDs and cassettes.
+        </p>
+
     </div>
+
+
+    <!-- SHOP -->
+
+    <div class="footer-column">
+
+        <h4>
+            Shop
+        </h4>
+
+
+        <a asp-controller="Release"
+           asp-action="Index">
+
+            Releases
+
+        </a>
+
+
+        <a asp-controller="Release"
+           asp-action="Index">
+
+            New Releases
+
+        </a>
+
+
+        <a asp-controller="Artist"
+           asp-action="Index">
+
+            Artists
+
+        </a>
+
+    </div>
+
+
+    <!-- ACCOUNT -->
+
+    <div class="footer-column">
+
+        <h4>
+            Account
+        </h4>
+
+
+        @if (Context.Session.GetInt32("UserId") != null)
+        {
+
+            <a asp-controller="Account"
+               asp-action="Profile">
+
+                My Profile
+
+            </a>
+
+
+            <a asp-controller="Order"
+               asp-action="Cart">
+
+                My Orders
+
+            </a>
+
+
+            <a asp-controller="Wishlist"
+               asp-action="Index">
+
+                Wishlist
+
+            </a>
+
+        }
+        else
+        {
+
+            <a asp-controller="Account"
+               asp-action="Login">
+
+                Login
+
+            </a>
+
+
+            <a asp-controller="Account"
+               asp-action="Register">
+
+                Register
+
+            </a>
+
+        }
+
+    </div>
+
+
+    <!-- HELP -->
+
+    <div class="footer-column">
+
+        <h4>
+            Help
+        </h4>
+
+        <a href="#">
+            Shipping
+        </a>
+
+        <a href="#">
+            Returns
+        </a>
+
+        <a href="#">
+            Contact
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER BOTTOM -->
+
+<div class="footer-bottom">
+
+    <span>
+        © @DateTime.Now.Year Kernel Records
+    </span>
+
+    <span>
+        All rights reserved.
+    </span>
+
+</div>
+
+
 </footer>
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+
+<!-- =========================================================
+     MOBILE NAVIGATION SCRIPT
+     ========================================================= -->
+
+<script>
+
+    function toggleMobileMenu()
+    {
+        const menu =
+            document.getElementById("navbarContent");
+
+        menu.classList.toggle("mobile-open");
+    }
+
+
+    // Close mobile menu when clicking outside
+
+    document.addEventListener("click", function (event)
+    {
+        const menu =
+            document.getElementById("navbarContent");
+
+        const button =
+            document.querySelector(".mobile-menu-button");
+
+
+        if (!menu.contains(event.target) &&
+            !button.contains(event.target))
+        {
+            menu.classList.remove("mobile-open");
+        }
+
+    });
+
+</script>
+
+@await RenderSectionAsync(
+"Scripts",
+required: false)
+
 </body>
 </html>

@@ -1,131 +1,225 @@
 ﻿@model IEnumerable<KernelRecordsMVC.Models.Product>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-    <div>
-
-        <h1>Product Management</h1>
-
-        <p class="text-muted">
-            Create and modify products in the store.
-        </p>
-
-    </div>
-
-
-    <a asp-action="CreateProduct"
-       class="btn btn-success">
-
-        + New Product
-
-    </a>
-
-</div>
-
-
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-
-        @TempData["Success"]
-
-    </div>
+@{
+    ViewData["Title"] = "Product Management";
 }
 
+<div class="admin-page">
 
-<div class="table-responsive">
+    <!-- HEADER -->
 
-    <table class="table table-hover align-middle">
+    <div class="admin-header">
 
-        <thead>
+        <div>
 
-        <tr>
+            <a asp-action="Index"
+               class="admin-back-link">
 
-            <th>Release</th>
+                ← Dashboard
 
-            <th>Format</th>
+            </a>
 
-            <th>Price</th>
+            <span class="admin-eyebrow">
+                INVENTORY
+            </span>
 
-            <th>Stock</th>
+            <h1>Product Management</h1>
 
-            <th></th>
+            <p>
+                Manage formats, prices and inventory.
+            </p>
 
-        </tr>
-
-        </thead>
+        </div>
 
 
-        <tbody>
+        <a asp-action="CreateProduct"
+           class="admin-button primary">
 
-        @foreach (var product in Model)
-        {
+            <span>＋</span>
+            New Product
+
+        </a>
+
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="admin-alert success">
+
+            <span>✓</span>
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+
+    <!-- SUMMARY -->
+
+    <div class="admin-list-summary">
+
+        <span>
+            @Model.Count() products
+        </span>
+
+        <span>
+            @Model.Count(x => x.Stock <= 0) out of stock
+        </span>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
             <tr>
 
-                <td>
+                <th>Release</th>
 
-                    <strong>
-                        @product.Release.Title
-                    </strong>
+                <th>Format</th>
 
-                </td>
+                <th>Price</th>
 
+                <th>Stock</th>
 
-                <td>
+                <th>Status</th>
 
-                    <span class="badge bg-secondary">
-
-                        @product.Format
-
-                    </span>
-
-                </td>
-
-
-                <td>
-
-                    $@product.Price.ToString("0.00")
-
-                </td>
-
-
-                <td>
-
-                    @if (product.Stock > 0)
-                    {
-                        <span class="text-success">
-
-                            @product.Stock
-
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="text-danger">
-                            Out of stock
-                        </span>
-                    }
-
-                </td>
-
-
-                <td>
-
-                    <a asp-action="EditProduct"
-                       asp-route-id="@product.ProductId"
-                       class="btn btn-outline-primary">
-
-                        Modify
-
-                    </a>
-
-                </td>
+                <th></th>
 
             </tr>
-        }
 
-        </tbody>
+            </thead>
 
-    </table>
+
+            <tbody>
+
+            @foreach (var product in Model)
+            {
+                <tr>
+
+                    <!-- RELEASE -->
+
+                    <td>
+
+                        <div class="admin-product-release">
+
+                            <div class="admin-product-cover">
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    product.Release.CoverPhoto))
+                                {
+                                    <img src="@product.Release.CoverPhoto"
+                                         alt="@product.Release.Title" />
+                                }
+                                else
+                                {
+                                    <span>♪</span>
+                                }
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    @product.Release.Title
+                                </strong>
+
+                                <small>
+                                    Product #@product.ProductId
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- FORMAT -->
+
+                    <td>
+
+                        <span class="admin-format-badge">
+                            @product.Format
+                        </span>
+
+                    </td>
+
+
+                    <!-- PRICE -->
+
+                    <td class="admin-price">
+
+                        @product.Price.ToString("C")
+
+                    </td>
+
+
+                    <!-- STOCK -->
+
+                    <td>
+
+                        <strong>
+                            @product.Stock
+                        </strong>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        @if (product.Stock <= 0)
+                        {
+                            <span class="admin-stock danger">
+                                Out of stock
+                            </span>
+                        }
+                        else if (product.Stock <= 5)
+                        {
+                            <span class="admin-stock warning">
+                                Low stock
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="admin-stock success">
+                                In stock
+                            </span>
+                        }
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td class="admin-table-action">
+
+                        <a asp-action="EditProduct"
+                           asp-route-id="@product.ProductId"
+                           class="admin-button secondary small">
+
+                            Modify
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>

@@ -1,9 +1,8 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using KernelRecordsMVC.Models;
-using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Mvc;
 
-namespace KernelRecordsMVC.Controllers;
+namespace KernelRecordsMVC.Web.Controllers;
 
 public class HomeController : Controller
 {

@@ -10,7 +10,8 @@
         "dependencies": {
           "KernelRecordsMVC.Application": "1.0.0",
           "KernelRecordsMVC.Infrastructure": "1.0.0",
-          "Microsoft.EntityFrameworkCore": "8.0.8"
+          "Microsoft.EntityFrameworkCore": "8.0.8",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "8.0.8"
         },
         "runtime": {
           "KernelRecordsMVC.Web.dll": {}

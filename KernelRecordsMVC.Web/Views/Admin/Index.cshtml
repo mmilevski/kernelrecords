@@ -2,48 +2,355 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Admin Dashboard</h1>
+<div class="admin-page">
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Success"]
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="admin-header">
+
+        <div>
+
+            <span class="admin-eyebrow">
+                KERNEL RECORDS
+            </span>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage catalog, inventory and store operations.
+            </p>
+
+        </div>
+
+
+        <div class="admin-header-actions">
+
+            <a asp-action="CreateRelease"
+               class="admin-button secondary">
+
+                <span>♪</span>
+                New Release
+
+            </a>
+
+
+            <a asp-action="CreateProduct"
+               class="admin-button primary">
+
+                <span>＋</span>
+                New Product
+
+            </a>
+
+        </div>
+
     </div>
-}
 
-<div class="row mt-4">
 
-    <div class="col-md-6 mb-3">
+    @if (TempData["Success"] != null)
+    {
+        <div class="admin-alert success">
 
-        <div class="card h-100">
+            <span>✓</span>
 
-            <div class="card-body">
+            @TempData["Success"]
 
-                <h4>Products</h4>
+        </div>
+    }
+
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="admin-alert danger">
+
+            <span>!</span>
+
+            @TempData["Error"]
+
+        </div>
+    }
+
+
+    <!-- =====================================================
+         STATISTICS
+         ===================================================== -->
+
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat-card">
+
+            <span class="admin-stat-label">
+                PRODUCTS
+            </span>
+
+            <strong>
+                @ViewBag.ProductCount
+            </strong>
+
+            <p>
+                Physical products in the store
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card">
+
+            <span class="admin-stat-label">
+                RELEASES
+            </span>
+
+            <strong>
+                @ViewBag.ReleaseCount
+            </strong>
+
+            <p>
+                Albums and singles in the catalog
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card warning">
+
+            <span class="admin-stat-label">
+                LOW STOCK
+            </span>
+
+            <strong>
+                @ViewBag.LowStockCount
+            </strong>
+
+            <p>
+                Products with 5 or fewer remaining
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card danger">
+
+            <span class="admin-stat-label">
+                OUT OF STOCK
+            </span>
+
+            <strong>
+                @ViewBag.OutOfStockCount
+            </strong>
+
+            <p>
+                Products requiring restocking
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CATALOG MANAGEMENT
+         ===================================================== -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+
+            <div>
+
+                <span class="admin-eyebrow">
+                    CATALOG MANAGEMENT
+                </span>
+
+                <h2>Releases & Products</h2>
 
                 <p>
-                    Create and modify products available
-                    in the music store.
+                    Create music releases and manage their physical formats.
                 </p>
-
-                <a asp-action="Products"
-                   class="btn btn-primary">
-
-                    Manage Products
-
-                </a>
-
-                <a asp-action="CreateProduct"
-                   class="btn btn-success">
-
-                    New Product
-
-                </a>
 
             </div>
 
         </div>
 
-    </div>
+
+        <div class="admin-action-grid">
+
+            <!-- CREATE RELEASE -->
+
+            <a asp-action="CreateRelease"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ♪
+                </div>
+
+                <div>
+
+                    <h3>Create Release</h3>
+
+                    <p>
+                        Create an album or single,
+                        assign artists and add album tracks.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- CREATE PRODUCT -->
+
+            <a asp-action="CreateProduct"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ＋
+                </div>
+
+                <div>
+
+                    <h3>Create Product</h3>
+
+                    <p>
+                        Add vinyl, CD or cassette
+                        editions to an existing release.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- MANAGE PRODUCTS -->
+
+            <a asp-action="Products"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ◫
+                </div>
+
+                <div>
+
+                    <h3>Manage Products</h3>
+
+                    <p>
+                        Update pricing, inventory,
+                        descriptions and discounts.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         WORKFLOW INFO
+         ===================================================== -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+
+            <div>
+
+                <span class="admin-eyebrow">
+                    ADMIN WORKFLOW
+                </span>
+
+                <h2>Catalog Process</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-workflow-grid">
+
+            <div class="admin-workflow-card">
+
+                <span class="admin-workflow-number">
+                    01
+                </span>
+
+                <div>
+
+                    <strong>
+                        Create Release
+                    </strong>
+
+                    <p>
+                        Add the album or single,
+                        artists and track information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-workflow-card">
+
+                <span class="admin-workflow-number">
+                    02
+                </span>
+
+                <div>
+
+                    <strong>
+                        Create Product
+                    </strong>
+
+                    <p>
+                        Add its vinyl, CD or cassette
+                        store edition.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-workflow-card">
+
+                <span class="admin-workflow-number">
+                    03
+                </span>
+
+                <div>
+
+                    <strong>
+                        Manage Inventory
+                    </strong>
+
+                    <p>
+                        Change prices, stock,
+                        descriptions or apply discounts.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
