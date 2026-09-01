@@ -10,6 +10,7 @@ C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\ob
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRecordsMVC.Infrastructure.AssemblyInfoInputs.cache
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRecordsMVC.Infrastructure.AssemblyInfo.cs
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRecordsMVC.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRecordsMVC.Infrastructure.sourcelink.json
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRe.F712F941.Up2Date
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\KernelRecordsMVC.Infrastructure.dll
 C:\Users\Marko\RiderProjects\KernelRecordsMVC\KernelRecordsMVC.Infrastructure\obj\Debug\net8.0\refint\KernelRecordsMVC.Infrastructure.dll

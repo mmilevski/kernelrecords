@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using KernelRecordsMVC.Domain.Enums;
+using KernelRecordsMVC.Domain.Models;
 using KernelRecordsMVC.Models;
-using KernelRecordsMVC.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
 
-namespace KernelRecordsMVC.Data;
+namespace KernelRecordsMVC.Infrastructure.Data;
 
 public class KernelRecordsContext : DbContext
 {
@@ -37,7 +38,9 @@ public class KernelRecordsContext : DbContext
     public DbSet<SongArtist> SongArtists => Set<SongArtist>();
     public DbSet<AlbumSong> AlbumSongs => Set<AlbumSong>();
 
+    /*
     public DbSet<SingleFeature> SingleFeatures => Set<SingleFeature>();
+    */
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -73,7 +76,8 @@ public class KernelRecordsContext : DbContext
             entity.HasKey(x => x.UserId);
 
             entity.Property(x => x.UserId)
-                .HasColumnName("user_id");
+                .HasColumnName("user_id")
+                .ValueGeneratedOnAdd();
 
             entity.Property(x => x.Email)
                 .HasColumnName("email")
@@ -331,7 +335,8 @@ public class KernelRecordsContext : DbContext
             entity.HasKey(x => x.OrderId);
 
             entity.Property(x => x.OrderId)
-                .HasColumnName("order_id");
+                .HasColumnName("order_id")
+                .ValueGeneratedOnAdd();
 
             entity.Property(x => x.UserId)
                 .HasColumnName("user_id");
@@ -635,7 +640,7 @@ public class KernelRecordsContext : DbContext
         });
 
 
-        // ==========================================
+        /*// ==========================================
         // SINGLE_FEATURES
         // ==========================================
 
@@ -664,6 +669,6 @@ public class KernelRecordsContext : DbContext
                 .WithMany(x => x.SingleFeatures)
                 .HasForeignKey(x => x.SongId)
                 .OnDelete(DeleteBehavior.Cascade);
-        });
+        });*/
     }
 }

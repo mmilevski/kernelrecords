@@ -1,4 +1,6 @@
-﻿namespace KernelRecordsMVC.Models;
+﻿using KernelRecordsMVC.Models;
+
+namespace KernelRecordsMVC.Domain.Models;
 
 public class SingleRelease
 {
@@ -7,7 +9,5 @@ public class SingleRelease
     public string Duration { get; set; } = null!;
 
     public Release Release { get; set; } = null!;
-
-    public ICollection<SingleFeature> SingleFeatures { get; set; }
-        = new List<SingleFeature>();
+    
 }

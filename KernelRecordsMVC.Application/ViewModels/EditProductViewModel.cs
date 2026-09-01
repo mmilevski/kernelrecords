@@ -1,8 +1,6 @@
-﻿namespace KernelRecordsMVC.Application.ViewModels;
-
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using KernelRecordsMVC.Domain.Enums;
-
+namespace KernelRecordsMVC.Application.ViewModels;
 
 public class EditProductViewModel
 {

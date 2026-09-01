@@ -15,6 +15,8 @@ public class CartItemViewModel
     public long Quantity { get; set; }
 
     public long Stock { get; set; }
+    
+    public string? CoverPhoto { get; set; }
 
     public decimal Total =>
         Price * Quantity;

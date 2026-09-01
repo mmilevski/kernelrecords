@@ -1,4 +1,6 @@
-﻿namespace KernelRecordsMVC.Models;
+﻿using KernelRecordsMVC.Domain.Models;
+
+namespace KernelRecordsMVC.Models;
 
 public class AlbumSong
 {

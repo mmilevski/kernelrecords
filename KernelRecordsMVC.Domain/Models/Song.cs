@@ -1,4 +1,6 @@
-﻿namespace KernelRecordsMVC.Models;
+﻿using KernelRecordsMVC.Models;
+
+namespace KernelRecordsMVC.Domain.Models;
 
 public class Song
 {
@@ -13,7 +15,5 @@ public class Song
 
     public ICollection<SongArtist> SongArtists { get; set; }
         = new List<SongArtist>();
-
-    public ICollection<SingleFeature> SingleFeatures { get; set; }
-        = new List<SingleFeature>();
+    
 }

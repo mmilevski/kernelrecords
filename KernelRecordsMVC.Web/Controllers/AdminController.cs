@@ -1,5 +1,6 @@
 ﻿using KernelRecordsMVC.Application.ViewModels;
 using KernelRecordsMVC.Domain.Enums;
+using KernelRecordsMVC.Domain.Models;
 using KernelRecordsMVC.Infrastructure.Data;
 using KernelRecordsMVC.Models;
 using Microsoft.AspNetCore.Mvc;
