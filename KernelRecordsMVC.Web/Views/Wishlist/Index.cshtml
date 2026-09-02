@@ -7,12 +7,23 @@
 <div class="wishlist-page">
 
     <div class="page-header">
+
         <div>
-            <span class="page-eyebrow">YOUR COLLECTION</span>
+
+            <span class="page-eyebrow">
+                YOUR COLLECTION
+            </span>
+
             <h1>My Wishlist</h1>
-            <p>Save releases and physical formats you want to get later.</p>
+
+            <p>
+                Save releases and physical formats you want to get later.
+            </p>
+
         </div>
+
     </div>
+
 
     @if (TempData["Success"] != null)
     {
@@ -35,6 +46,7 @@
         </div>
     }
 
+
     @if (Model.WishlistProducts == null ||
          !Model.WishlistProducts.Any())
     {
@@ -44,7 +56,9 @@
                 ♡
             </div>
 
-            <h2>Your wishlist is empty</h2>
+            <h2>
+                Your wishlist is empty
+            </h2>
 
             <p>
                 Browse our releases and save products
@@ -53,8 +67,10 @@
 
             <a asp-controller="Release"
                asp-action="Index"
-               class="btn-primary">
+               class="store-button primary">
+
                 Browse Releases
+
             </a>
 
         </div>
@@ -68,17 +84,33 @@
                 var product = item.Product;
                 var release = product.Release;
 
+
                 <div class="wishlist-card">
+
+                    <!-- COVER -->
 
                     <a asp-controller="Release"
                        asp-action="Details"
                        asp-route-id="@release.ReleaseId"
                        class="wishlist-cover">
 
-                        <img src="@release.CoverPhoto"
-                             alt="@release.Title" />
+                        @if (!string.IsNullOrWhiteSpace(
+                            release.CoverPhoto))
+                        {
+                            <img src="@release.CoverPhoto"
+                                 alt="@release.Title" />
+                        }
+                        else
+                        {
+                            <div class="release-no-cover">
+                                <span>♪</span>
+                            </div>
+                        }
 
                     </a>
+
+
+                    <!-- CONTENT -->
 
                     <div class="wishlist-info">
 
@@ -86,41 +118,79 @@
                             @product.Format
                         </span>
 
+
                         <h2>
+
                             <a asp-controller="Release"
                                asp-action="Details"
                                asp-route-id="@release.ReleaseId">
+
                                 @release.Title
+
                             </a>
+
                         </h2>
+
 
                         <p class="wishlist-genre">
                             @release.Genre
                         </p>
 
-                        <div class="wishlist-price">
-                            @product.Price.ToString("C")
-                        </div>
 
-                        @if (product.Stock > 0)
-                        {
-                            <span class="stock available">
-                                In stock
-                            </span>
-                        }
-                        else
-                        {
-                            <span class="stock unavailable">
-                                Out of stock
-                            </span>
-                        }
+                        <!-- PRICE + BUTTONS -->
 
-                        <div class="wishlist-actions">
+                        <div class="wishlist-bottom">
 
-                            @if (product.Stock > 0)
-                            {
+                            <div class="wishlist-price-area">
+
+                                <div class="wishlist-price">
+                                    @product.Price.ToString("C")
+                                </div>
+
+
+                                @if (product.Stock > 0)
+                                {
+                                    <span class="stock available">
+                                        In stock
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="stock unavailable">
+                                        Out of stock
+                                    </span>
+                                }
+
+                            </div>
+
+
+                            <div class="wishlist-actions">
+
+                                @if (product.Stock > 0)
+                                {
+                                    <form asp-controller="Wishlist"
+                                          asp-action="AddToCart"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="productId"
+                                               value="@product.ProductId" />
+
+                                        <button type="submit"
+                                                class="store-button">
+
+                                            Add to Cart
+
+                                        </button>
+
+                                    </form>
+                                }
+
+
                                 <form asp-controller="Wishlist"
-                                      asp-action="AddToCart"
+                                      asp-action="Remove"
                                       method="post">
 
                                     @Html.AntiForgeryToken()
@@ -130,29 +200,15 @@
                                            value="@product.ProductId" />
 
                                     <button type="submit"
-                                            class="btn-primary">
-                                        Add to Cart
+                                            class="btn-remove">
+
+                                        Remove
+
                                     </button>
 
                                 </form>
-                            }
 
-                            <form asp-controller="Wishlist"
-                                  asp-action="Remove"
-                                  method="post">
-
-                                @Html.AntiForgeryToken()
-
-                                <input type="hidden"
-                                       name="productId"
-                                       value="@product.ProductId" />
-
-                                <button type="submit"
-                                        class="btn-remove">
-                                    Remove
-                                </button>
-
-                            </form>
+                            </div>
 
                         </div>
 

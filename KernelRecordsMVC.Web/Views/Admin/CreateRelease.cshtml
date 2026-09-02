@@ -42,10 +42,9 @@ ViewData["Title"] = "Create Release";
         @Html.AntiForgeryToken()
 
 
-        <div asp-validation-summary="ModelOnly"
+        <div asp-validation-summary="All"
              class="admin-validation">
         </div>
-
 
         <!-- =================================================
              STEP 1 - RELEASE TYPE
@@ -488,7 +487,9 @@ ViewData["Title"] = "Create Release";
 
                                 <input asp-for="Tracks[i].SongDuration"
                                        data-field="SongDuration"
-                                       placeholder="03:42" />
+                                       placeholder="03:42"
+                                       inputmode="numeric"
+                                       maxlength="5" />
 
                                 <span asp-validation-for="Tracks[i].SongDuration"
                                       class="admin-field-error">
@@ -644,7 +645,11 @@ ViewData["Title"] = "Create Release";
 
                     <input type="text"
                            data-field="SongDuration"
-                           placeholder="03:42" />
+                           placeholder="03:42"
+                           inputmode="numeric"
+                           maxlength="5"
+                           pattern="\d{1,2}:[0-5]\d"
+                           title="Enter a duration like 03:42" />
 
                 </div>
 

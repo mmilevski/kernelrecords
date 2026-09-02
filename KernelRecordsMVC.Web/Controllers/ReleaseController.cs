@@ -138,16 +138,18 @@ public class ReleaseController : Controller
     public IActionResult Details(long id)
     {
         var release = _context.Releases
-            .Include(r => r.Products)
-
             .Include(r => r.ReleaseArtists)
-                .ThenInclude(ra => ra.Artist)
+            .ThenInclude(ra => ra.Artist)
+
+            .Include(r => r.Products)
+            .ThenInclude(p => p.ModificationProducts)
+            .ThenInclude(mp => mp.Modification)
 
             .Include(r => r.Album)
-                .ThenInclude(a => a!.AlbumSongs)
-                    .ThenInclude(x => x.Song)
-                        .ThenInclude(s => s.SongArtists)
-                            .ThenInclude(sa => sa.Artist)
+            .ThenInclude(a => a.AlbumSongs)
+            .ThenInclude(albumSong => albumSong.Song)
+            .ThenInclude(song => song.SongArtists)
+            .ThenInclude(songArtist => songArtist.Artist)
 
             .Include(r => r.SingleRelease)
 

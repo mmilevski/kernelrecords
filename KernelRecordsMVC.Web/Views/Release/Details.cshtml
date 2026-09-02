@@ -1,4 +1,5 @@
-﻿@model KernelRecordsMVC.Models.Release
+﻿@using KernelRecordsMVC.Domain.Enums
+@model KernelRecordsMVC.Models.Release
 
 @{
     ViewData["Title"] = Model.Title;
@@ -171,6 +172,39 @@
                 @foreach (var product in Model.Products
                     .OrderBy(x => x.Format))
                 {
+                    var latestModification =
+                        product.ModificationProducts?
+                            .Select(mp => mp.Modification)
+                            .OrderByDescending(m => m.DateModified)
+                            .ThenByDescending(m => m.ModificationId)
+                            .FirstOrDefault();
+
+                    var isDiscounted =
+                        latestModification != null &&
+                        latestModification.TypeOfModification ==
+                            ModificationType.DISCOUNT &&
+                        latestModification.Discount.HasValue &&
+                        latestModification.Discount.Value > 0 &&
+                        latestModification.Discount.Value < 100;
+
+                    decimal? originalPrice = null;
+                    decimal? discountPercentage = null;
+
+                    if (isDiscounted)
+                    {
+                        discountPercentage =
+                            latestModification!.Discount!.Value;
+
+                        originalPrice =
+                            Math.Round(
+                                product.Price /
+                                (1m -
+                                 discountPercentage.Value / 100m),
+                                2,
+                                MidpointRounding.AwayFromZero);
+                    }
+
+
                     <div class="store-product-card">
 
                         <div class="product-card-top">
@@ -196,9 +230,38 @@
                         </div>
 
 
-                        <div class="product-price">
-                            @product.Price.ToString("C")
-                        </div>
+                        <!-- PRICE -->
+
+                        @if (isDiscounted &&
+                             originalPrice.HasValue &&
+                             discountPercentage.HasValue)
+                        {
+                            <div class="product-sale-price">
+
+                                <div class="product-price-row">
+
+                                    <span class="product-original-price">
+                                        @originalPrice.Value.ToString("C")
+                                    </span>
+
+                                    <span class="product-current-price">
+                                        @product.Price.ToString("C")
+                                    </span>
+
+                                </div>
+
+                                <span class="product-discount-badge">
+                                    -@discountPercentage.Value.ToString("0.##")%
+                                </span>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="product-price">
+                                @product.Price.ToString("C")
+                            </div>
+                        }
 
 
                         <p class="product-description">
@@ -248,8 +311,6 @@
                         else
                         {
                             <div class="product-actions">
-
-                                <!-- OUT OF STOCK: WISHLIST ONLY -->
 
                                 <form asp-controller="Wishlist"
                                       asp-action="Add"

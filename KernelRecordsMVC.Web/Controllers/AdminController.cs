@@ -496,9 +496,14 @@ public class AdminController : Controller
             return Forbid();
 
 
-        // =====================================================
-        // RELEASE TYPE VALIDATION
-        // =====================================================
+        // =========================================================
+        // NORMALIZE RELEASE TYPE
+        // =========================================================
+
+        model.ReleaseType =
+            model.ReleaseType?.Trim().ToUpperInvariant()
+            ?? string.Empty;
+
 
         if (model.ReleaseType != "ALBUM" &&
             model.ReleaseType != "SINGLE")
@@ -509,14 +514,13 @@ public class AdminController : Controller
         }
 
 
-        // =====================================================
+        // =========================================================
         // MAIN ARTIST VALIDATION
-        // =====================================================
+        // =========================================================
 
         var mainArtistExists =
             _context.Artists.Any(a =>
-                a.ArtistId ==
-                model.MainArtistId);
+                a.ArtistId == model.MainArtistId);
 
 
         if (!mainArtistExists)
@@ -527,9 +531,9 @@ public class AdminController : Controller
         }
 
 
-        // =====================================================
+        // =========================================================
         // FEATURED ARTISTS
-        // =====================================================
+        // =========================================================
 
         model.FeaturedArtistIds ??=
             new List<long>();
@@ -538,16 +542,11 @@ public class AdminController : Controller
         model.FeaturedArtistIds =
             model.FeaturedArtistIds
                 .Distinct()
+                .Where(id =>
+                    id != model.MainArtistId)
                 .ToList();
 
 
-        // Do not allow the main artist
-        // to also be a featured artist.
-        model.FeaturedArtistIds.Remove(
-            model.MainArtistId);
-
-
-        // Validate that featured artists exist.
         if (model.FeaturedArtistIds.Count > 0)
         {
             var validFeaturedArtistCount =
@@ -566,33 +565,86 @@ public class AdminController : Controller
         }
 
 
-        // =====================================================
+        // =========================================================
         // SINGLE VALIDATION
-        // =====================================================
+        // =========================================================
 
         if (model.ReleaseType == "SINGLE")
         {
+            // Album track values do not apply to a single.
+            model.Tracks =
+                new List<CreateTrackViewModel>();
+
+
+            var trackModelStateKeys =
+                ModelState.Keys
+                    .Where(key =>
+                        key.StartsWith(
+                            "Tracks[",
+                            StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+
+            foreach (var key in trackModelStateKeys)
+            {
+                ModelState.Remove(key);
+            }
+
+
             if (string.IsNullOrWhiteSpace(
-                model.SingleDuration))
+                    model.SingleDuration))
             {
                 ModelState.AddModelError(
                     nameof(model.SingleDuration),
                     "Duration is required for a single.");
             }
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(
+                         model.SingleDuration.Trim(),
+                         @"^\d{1,2}:[0-5]\d$"))
+            {
+                ModelState.AddModelError(
+                    nameof(model.SingleDuration),
+                    "Duration must be in MM:SS format, for example 03:42.");
+            }
         }
 
 
-        // =====================================================
+        // =========================================================
         // ALBUM VALIDATION
-        // =====================================================
+        // =========================================================
 
         if (model.ReleaseType == "ALBUM")
         {
+            // Single duration does not apply to an album.
+            ModelState.Remove(
+                nameof(model.SingleDuration));
+
+            model.SingleDuration =
+                null;
+
+
             model.Tracks ??=
                 new List<CreateTrackViewModel>();
 
 
-            // Remove completely empty rows.
+            // The model binder may already have added validation
+            // errors for blank track rows. Remove those and validate
+            // the cleaned list ourselves.
+            var existingTrackKeys =
+                ModelState.Keys
+                    .Where(key =>
+                        key.StartsWith(
+                            "Tracks[",
+                            StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+
+            foreach (var key in existingTrackKeys)
+            {
+                ModelState.Remove(key);
+            }
+
+
             model.Tracks =
                 model.Tracks
                     .Where(t =>
@@ -624,7 +676,7 @@ public class AdminController : Controller
                 {
                     ModelState.AddModelError(
                         $"Tracks[{i}].SongName",
-                        "Track name is required.");
+                        $"Track {i + 1}: name is required.");
                 }
 
 
@@ -633,7 +685,7 @@ public class AdminController : Controller
                 {
                     ModelState.AddModelError(
                         $"Tracks[{i}].SongDuration",
-                        "Track duration is required.");
+                        $"Track {i + 1}: duration is required.");
                 }
 
 
@@ -647,7 +699,6 @@ public class AdminController : Controller
                         .ToList();
 
 
-                // Validate selected track artists.
                 if (track.ArtistIds.Count > 0)
                 {
                     var validTrackArtistCount =
@@ -661,12 +712,16 @@ public class AdminController : Controller
                     {
                         ModelState.AddModelError(
                             $"Tracks[{i}].ArtistIds",
-                            "One or more selected track artists are invalid.");
+                            $"Track {i + 1}: one or more artists are invalid.");
                     }
                 }
             }
         }
 
+
+        // =========================================================
+        // VALIDATION FAILED
+        // =========================================================
 
         if (!ModelState.IsValid)
         {
@@ -676,15 +731,19 @@ public class AdminController : Controller
         }
 
 
+        // =========================================================
+        // DATABASE TRANSACTION
+        // =========================================================
+
         using var transaction =
             _context.Database.BeginTransaction();
 
 
         try
         {
-            // =================================================
-            // CREATE RELEASE
-            // =================================================
+            // =====================================================
+            // RELEASE
+            // =====================================================
 
             var release =
                 new Release
@@ -718,11 +777,11 @@ public class AdminController : Controller
             _context.SaveChanges();
 
 
-            // =================================================
-            // MAIN RELEASE ARTIST
-            // =================================================
+            // =====================================================
+            // RELEASE ARTISTS
+            // =====================================================
 
-            var mainReleaseArtist =
+            _context.ReleaseArtists.Add(
                 new ReleaseArtist
                 {
                     ReleaseId =
@@ -731,20 +790,13 @@ public class AdminController : Controller
                     ArtistId =
                         model.MainArtistId,
 
-                    ReleaseOrdinal = 1,
+                    ReleaseOrdinal =
+                        1,
 
                     Type =
                         ArtistReleaseType.MAIN
-                };
+                });
 
-
-            _context.ReleaseArtists.Add(
-                mainReleaseArtist);
-
-
-            // =================================================
-            // FEATURED RELEASE ARTISTS
-            // =================================================
 
             long releaseOrdinal = 2;
 
@@ -752,7 +804,7 @@ public class AdminController : Controller
             foreach (var artistId
                      in model.FeaturedArtistIds)
             {
-                var featuredArtist =
+                _context.ReleaseArtists.Add(
                     new ReleaseArtist
                     {
                         ReleaseId =
@@ -766,20 +818,16 @@ public class AdminController : Controller
 
                         Type =
                             ArtistReleaseType.FEATURE
-                    };
-
-
-                _context.ReleaseArtists.Add(
-                    featuredArtist);
+                    });
             }
 
 
             _context.SaveChanges();
 
 
-            // =================================================
+            // =====================================================
             // ALBUM
-            // =================================================
+            // =====================================================
 
             if (model.ReleaseType == "ALBUM")
             {
@@ -797,9 +845,11 @@ public class AdminController : Controller
                 _context.SaveChanges();
 
 
-                // =============================================
-                // TRACKS
-                // =============================================
+                // Get the next song ID once for this request.
+                // Each track then gets a unique incremented ID.
+                var nextSongId =
+                    GetNextSongId();
+
 
                 foreach (var trackModel
                          in model.Tracks)
@@ -808,17 +858,13 @@ public class AdminController : Controller
                         new Song
                         {
                             SongId =
-                                GetNextSongId(),
+                                nextSongId++,
 
                             SongName =
-                                trackModel
-                                    .SongName
-                                    .Trim(),
+                                trackModel.SongName.Trim(),
 
                             SongDuration =
-                                trackModel
-                                    .SongDuration
-                                    .Trim()
+                                trackModel.SongDuration.Trim()
                         };
 
 
@@ -828,11 +874,7 @@ public class AdminController : Controller
                     _context.SaveChanges();
 
 
-                    // =========================================
-                    // LINK SONG TO ALBUM
-                    // =========================================
-
-                    var albumSong =
+                    _context.AlbumSongs.Add(
                         new AlbumSong
                         {
                             AlbumId =
@@ -840,16 +882,8 @@ public class AdminController : Controller
 
                             SongId =
                                 song.SongId
-                        };
+                        });
 
-
-                    _context.AlbumSongs.Add(
-                        albumSong);
-
-
-                    // =========================================
-                    // SONG ARTISTS
-                    // =========================================
 
                     var trackArtistIds =
                         trackModel.ArtistIds
@@ -857,9 +891,8 @@ public class AdminController : Controller
                             .ToList();
 
 
-                    // If no track artists were selected,
-                    // automatically use the release's
-                    // main artist.
+                    // Default to the main release artist when
+                    // no track-specific artists were selected.
                     if (trackArtistIds.Count == 0)
                     {
                         trackArtistIds.Add(
@@ -873,7 +906,7 @@ public class AdminController : Controller
                     foreach (var artistId
                              in trackArtistIds)
                     {
-                        var songArtist =
+                        _context.SongArtists.Add(
                             new SongArtist
                             {
                                 SongId =
@@ -884,11 +917,7 @@ public class AdminController : Controller
 
                                 SongOrdinal =
                                     songOrdinal++
-                            };
-
-
-                        _context.SongArtists.Add(
-                            songArtist);
+                            });
                     }
 
 
@@ -897,26 +926,22 @@ public class AdminController : Controller
             }
 
 
-            // =================================================
+            // =====================================================
             // SINGLE
-            // =================================================
+            // =====================================================
 
             else
             {
-                var single =
+                _context.SingleReleases.Add(
                     new SingleRelease
                     {
                         ReleaseId =
                             release.ReleaseId,
 
                         Duration =
-                            model.SingleDuration!
-                                .Trim()
-                    };
+                            model.SingleDuration!.Trim()
+                    });
 
-
-                _context.SingleReleases.Add(
-                    single);
 
                 _context.SaveChanges();
             }
@@ -930,13 +955,29 @@ public class AdminController : Controller
 
 
             return RedirectToAction(
-                nameof(Index));
+                nameof(Releases));
         }
-        catch
+        catch (Exception ex)
         {
             transaction.Rollback();
 
-            throw;
+
+            Console.WriteLine(
+                "CREATE RELEASE FAILED:");
+
+            Console.WriteLine(ex);
+
+
+            ModelState.AddModelError(
+                string.Empty,
+                ex.InnerException?.Message
+                ?? ex.Message);
+
+
+            LoadArtists();
+
+
+            return View(model);
         }
     }
 
