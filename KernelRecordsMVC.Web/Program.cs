@@ -3,6 +3,8 @@ using Npgsql;
 using Npgsql.NameTranslation;
 using KernelRecordsMVC.Domain.Enums;
 using KernelRecordsMVC.Infrastructure.Data;
+using Microsoft.AspNetCore.Identity;
+using KernelRecordsMVC.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,8 @@ builder.Services
 builder.Services.AddAuthorization();
 
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 // ==========================================
 // DATABASE

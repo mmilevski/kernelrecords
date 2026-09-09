@@ -50,39 +50,43 @@ public class WishlistController : Controller
     // ==========================================
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Add(long productId)
+[ValidateAntiForgeryToken]
+public IActionResult Add(long productId)
+{
+    var sessionUserId =
+        HttpContext.Session.GetInt32("UserId");
+
+    if (!sessionUserId.HasValue)
     {
-        var sessionUserId =
-            HttpContext.Session.GetInt32("UserId");
+        return RedirectToAction(
+            "Login",
+            "Account");
+    }
 
-        if (!sessionUserId.HasValue)
-        {
-            return RedirectToAction(
-                "Login",
-                "Account");
-        }
-
-        var userId =
-            (long)sessionUserId.Value;
+    var userId =
+        (long)sessionUserId.Value;
 
 
-        var product =
-            _context.Products
-                .FirstOrDefault(p =>
-                    p.ProductId == productId);
+    var product =
+        _context.Products
+            .FirstOrDefault(p =>
+                p.ProductId == productId);
 
-        if (product == null)
-            return NotFound();
+    if (product == null)
+        return NotFound();
 
 
+    using var transaction =
+        _context.Database.BeginTransaction();
+
+    try
+    {
         var wishlist =
             _context.Wishlists
                 .FirstOrDefault(w =>
                     w.UserId == userId);
 
-
-        // Create wishlist if user doesn't have one yet.
+        
         if (wishlist == null)
         {
             wishlist = new Wishlist
@@ -101,8 +105,7 @@ public class WishlistController : Controller
             _context.SaveChanges();
         }
 
-
-        // Prevent duplicate product.
+        
         var alreadyExists =
             _context.WishlistProducts
                 .Any(wp =>
@@ -132,6 +135,9 @@ public class WishlistController : Controller
         }
 
 
+        transaction.Commit();
+
+
         TempData["Success"] =
             "Product added to your wishlist.";
 
@@ -139,6 +145,13 @@ public class WishlistController : Controller
         return RedirectToAction(
             nameof(Index));
     }
+    catch
+    {
+        transaction.Rollback();
+
+        throw;
+    }
+}
 
 
     // ==========================================

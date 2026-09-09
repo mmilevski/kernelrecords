@@ -51,100 +51,121 @@ public class OrderController : Controller
         }
 
 
-        // Find an existing pending order.
-        var order = _context.Orders
-            .Include(o => o.OrderProducts)
-            .FirstOrDefault(o =>
-                o.UserId == userId.Value &&
-                o.Status == OrderStatusType.PENDING);
+        using var transaction =
+            _context.Database.BeginTransaction();
 
-
-        // If there is no pending order, create one.
-        if (order == null)
+        try
         {
-            order = new Order
+            var order = _context.Orders
+                .Include(o => o.OrderProducts)
+                .FirstOrDefault(o =>
+                    o.UserId == userId.Value &&
+                    o.Status == OrderStatusType.PENDING);
+            
+            if (order == null)
             {
-                UserId = userId.Value,
-                PaymentMethod = PaymentMethodType.CARD,
-                PurchaseDate = DateTime.Today,
-                PointsEarned = 0,
-                PointsUsed = null,
-                Status = OrderStatusType.PENDING
-            };
+                order = new Order
+                {
+                    UserId = userId.Value,
+                    PaymentMethod = PaymentMethodType.CARD,
+                    PurchaseDate = DateTime.Today,
+                    PointsEarned = 0,
+                    PointsUsed = null,
+                    Status = OrderStatusType.PENDING
+                };
 
-            _context.Orders.Add(order);
+                _context.Orders.Add(order);
+
+                _context.SaveChanges();
+            }
+
+            
+            var existingItem = order.OrderProducts
+                .FirstOrDefault(x =>
+                    x.ProductId == product.ProductId);
+
+
+            if (existingItem != null)
+            {
+                if (existingItem.Quantity + 1 >
+                    product.Stock)
+                {
+                    TempData["Error"] =
+                        "There is not enough stock available.";
+
+                    transaction.Rollback();
+
+                    return RedirectToAction(
+                        "Details",
+                        "Release",
+                        new { id = product.ReleaseId });
+                }
+
+                existingItem.Quantity++;
+            }
+            else
+            {
+                var discount = _context.ModificationProducts
+                    .Include(mp => mp.Modification)
+                    .Where(mp =>
+                        mp.ProductId == product.ProductId &&
+                        mp.Modification.TypeOfModification ==
+                        ModificationType.DISCOUNT &&
+                        mp.Modification.Discount.HasValue &&
+                        mp.Modification.Discount.Value > 0)
+                    .Select(mp => mp.Modification)
+                    .OrderByDescending(m => m.DateModified)
+                    .FirstOrDefault();
+
+
+                var priceAtPurchase = product.Price;
+
+                if (discount != null)
+                {
+                    priceAtPurchase =
+                        product.Price -
+                        (
+                            product.Price *
+                            discount.Discount!.Value /
+                            100m
+                        );
+
+                    priceAtPurchase =
+                        Math.Round(
+                            priceAtPurchase,
+                            2);
+                }
+
+
+                var orderProduct = new OrderProduct
+                {
+                    OrderId = order.OrderId,
+
+                    ProductId =
+                        product.ProductId,
+
+                    PriceAtPurchase =
+                        priceAtPurchase,
+
+                    Quantity = 1
+                };
+
+                _context.OrderProducts.Add(orderProduct);
+            }
+
 
             _context.SaveChanges();
+
+            transaction.Commit();
+
+
+            return RedirectToAction(nameof(Cart));
         }
-
-
-        // Check whether product is already in cart.
-        var existingItem = order.OrderProducts
-            .FirstOrDefault(x =>
-                x.ProductId == product.ProductId);
-
-
-        if (existingItem != null)
+        catch
         {
-            if (existingItem.Quantity + 1 >
-                product.Stock)
-            {
-                TempData["Error"] =
-                    "There is not enough stock available.";
-
-                return RedirectToAction(
-                    "Details",
-                    "Release",
-                    new { id = product.ReleaseId });
-            }
-
-            existingItem.Quantity++;
+            transaction.Rollback();
+            throw;
         }
-        else
-        {
-            var discount = _context.ModificationProducts
-                .Include(mp => mp.Modification)
-                .Where(mp =>
-                    mp.ProductId == product.ProductId &&
-                    mp.Modification.TypeOfModification ==
-                    ModificationType.DISCOUNT &&
-                    mp.Modification.Discount.HasValue &&
-                    mp.Modification.Discount.Value > 0)
-                .Select(mp => mp.Modification)
-                .OrderByDescending(m => m.DateModified)
-                .FirstOrDefault();
-
-            var priceAtPurchase = product.Price;
-
-            if (discount != null)
-            {
-                priceAtPurchase =
-                    product.Price -
-                    (product.Price * discount.Discount!.Value / 100m);
-
-                priceAtPurchase = Math.Round(
-                    priceAtPurchase,
-                    2);
-            }
-
-            var orderProduct = new OrderProduct
-            {
-                OrderId = order.OrderId,
-
-                ProductId = product.ProductId,
-
-                PriceAtPurchase = product.Price,
-
-                Quantity = 1
-            };
-
-            _context.OrderProducts.Add(orderProduct);
-        }
-
-        _context.SaveChanges();
-
-
-        return RedirectToAction(nameof(Cart));
     }
 
 
@@ -201,8 +222,9 @@ public class OrderController : Controller
 
                     Stock =
                         op.Product.Stock,
-                    
-                    CoverPhoto = op.Product.Release.CoverPhoto
+
+                    CoverPhoto =
+                        op.Product.Release.CoverPhoto
                 })
                 .ToList();
         }
@@ -240,6 +262,7 @@ public class OrderController : Controller
         if (item != null)
         {
             _context.OrderProducts.Remove(item);
+
             _context.SaveChanges();
         }
 
@@ -310,7 +333,8 @@ public class OrderController : Controller
 
     private long? GetUserId()
     {
-        var userId = HttpContext.Session.GetInt32("UserId");
+        var userId =
+            HttpContext.Session.GetInt32("UserId");
 
         if (userId.HasValue)
             return userId.Value;

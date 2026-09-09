@@ -5,16 +5,19 @@ using KernelRecordsMVC.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace KernelRecordsMVC.Web.Controllers;
 
 public class AccountController : Controller
 {
     private readonly KernelRecordsContext _context;
+    private readonly IPasswordHasher<User> _passwordHasher;
 
-    public AccountController(KernelRecordsContext context)
+    public AccountController(KernelRecordsContext context,IPasswordHasher<User> passwordHasher)
     {
         _context = context;
+        _passwordHasher = passwordHasher;
     }
 
 
@@ -58,37 +61,46 @@ public class AccountController : Controller
             return View(model);
         }
 
-        var user = new User
+        using var transaction =
+            _context.Database.BeginTransaction();
+
+        try
         {
-            Email = model.Email,
-            Username = model.Username,
+            var user = new User
+            {
+                Email = model.Email,
+                Username = model.Username,
+                DateCreated = DateTime.Today,
+                ShippingAddress = model.ShippingAddress,
+                TelephoneNumber = model.TelephoneNumber
+            };
 
-            // TODO:
-            // Replace with password hashing later.
-            Password = model.Password,
+            user.Password =
+                _passwordHasher.HashPassword(
+                    user,
+                    model.Password);
 
-            DateCreated = DateTime.Today,
-            ShippingAddress = model.ShippingAddress,
-            TelephoneNumber = model.TelephoneNumber
-        };
+            _context.Users.Add(user);
+            _context.SaveChanges();
 
-        _context.Users.Add(user);
+            var consumer = new Consumer
+            {
+                UserId = user.UserId,
+                PointsCollected = 0
+            };
 
-        _context.SaveChanges();
+            _context.Consumers.Add(consumer);
+            _context.SaveChanges();
 
+            transaction.Commit();
 
-        // Every normal registered user is a Consumer.
-        var consumer = new Consumer
+            return RedirectToAction(nameof(Login));
+        }
+        catch
         {
-            UserId = user.UserId,
-            PointsCollected = 0
-        };
-
-        _context.Consumers.Add(consumer);
-
-        _context.SaveChanges();
-
-        return RedirectToAction(nameof(Login));
+            transaction.Rollback();
+            throw;
+        }
     }
 
 
@@ -117,10 +129,24 @@ public class AccountController : Controller
 
         var user = _context.Users
             .FirstOrDefault(x =>
-                x.Username == model.Username &&
-                x.Password == model.Password);
+                x.Username == model.Username);
 
         if (user == null)
+        {
+            ModelState.AddModelError(
+                "",
+                "Invalid username or password.");
+
+            return View(model);
+        }
+
+        var result =
+            _passwordHasher.VerifyHashedPassword(
+                user,
+                user.Password,
+                model.Password);
+
+        if (result == PasswordVerificationResult.Failed)
         {
             ModelState.AddModelError(
                 "",
