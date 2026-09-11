@@ -34,12 +34,20 @@
     </div>
 
 
-    <div class="admin-form-layout">
+    <!-- =================================================
+         FORM
+         ================================================= -->
+
+    <form asp-action="CreateProduct"
+          method="post">
+
+        @Html.AntiForgeryToken()
 
 
-        <!-- =================================================
-             FORM
-             ================================================= -->
+        <div asp-validation-summary="ModelOnly"
+             class="admin-validation">
+        </div>
+
 
         <section class="admin-form-card">
 
@@ -54,226 +62,163 @@
             </div>
 
 
-            <form asp-action="CreateProduct"
-                  method="post">
+            <!-- RELEASE -->
 
-                @Html.AntiForgeryToken()
+            <div class="admin-form-field">
+
+                <label asp-for="ReleaseId">
+                    Release
+                </label>
+
+                <select asp-for="ReleaseId">
+
+                    <option value="">
+                        Select a release
+                    </option>
+
+                    @foreach (var release in ViewBag.Releases)
+                    {
+                        <option value="@release.ReleaseId">
+
+                            @release.Title
+                            (@release.ReleaseDate.ToString("yyyy"))
+
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="ReleaseId"
+                      class="admin-field-error">
+                </span>
+
+                <small>
+                    Select the release this physical
+                    product belongs to.
+                </small>
+
+            </div>
 
 
-                <div asp-validation-summary="ModelOnly"
-                     class="admin-validation">
-                </div>
+            <div class="admin-form-row">
 
 
-                <!-- RELEASE -->
+                <!-- FORMAT -->
 
                 <div class="admin-form-field">
 
-                    <label asp-for="ReleaseId">
-                        Release
+                    <label asp-for="Format">
+                        Format
                     </label>
 
-                    <select asp-for="ReleaseId">
+                    <select asp-for="Format"
+                            asp-items="Html.GetEnumSelectList<KernelRecordsMVC.Domain.Enums.ProductFormat>()">
 
                         <option value="">
-                            Select a release
+                            Select format
                         </option>
-
-                        @foreach (var release in ViewBag.Releases)
-                        {
-                            <option value="@release.ReleaseId">
-
-                                @release.Title
-                                (@release.ReleaseDate.ToString("yyyy"))
-
-                            </option>
-                        }
 
                     </select>
 
-                    <span asp-validation-for="ReleaseId"
+                    <span asp-validation-for="Format"
                           class="admin-field-error">
                     </span>
 
-                    <small>
-                        Select the release this physical
-                        product belongs to.
-                    </small>
-
                 </div>
 
 
-                <div class="admin-form-row">
-
-
-                    <!-- FORMAT -->
-
-                    <div class="admin-form-field">
-
-                        <label asp-for="Format">
-                            Format
-                        </label>
-
-                        <select asp-for="Format"
-                                asp-items="Html.GetEnumSelectList<KernelRecordsMVC.Domain.Enums.ProductFormat>()">
-
-                            <option value="">
-                                Select format
-                            </option>
-
-                        </select>
-
-                        <span asp-validation-for="Format"
-                              class="admin-field-error">
-                        </span>
-
-                    </div>
-
-
-                    <!-- PRICE -->
-
-                    <div class="admin-form-field">
-
-                        <label asp-for="Price">
-                            Price
-                        </label>
-
-                        <div class="admin-input-prefix">
-
-                            <span>$</span>
-
-                            <input asp-for="Price"
-                                   type="number"
-                                   min="0"
-                                   step="0.01"
-                                   placeholder="0.00" />
-
-                        </div>
-
-                        <span asp-validation-for="Price"
-                              class="admin-field-error">
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STOCK -->
+                <!-- PRICE -->
 
                 <div class="admin-form-field">
 
-                    <label asp-for="Stock">
-                        Initial Stock
+                    <label asp-for="Price">
+                        Price
                     </label>
 
-                    <input asp-for="Stock"
-                           type="number"
-                           min="0"
-                           placeholder="0" />
+                    <div class="admin-input-prefix">
 
-                    <span asp-validation-for="Stock"
+                        <span>$</span>
+
+                        <input asp-for="Price"
+                               type="number"
+                               min="0"
+                               step="0.01"
+                               placeholder="0.00" />
+
+                    </div>
+
+                    <span asp-validation-for="Price"
                           class="admin-field-error">
                     </span>
 
                 </div>
 
-
-                <!-- DESCRIPTION -->
-
-                <div class="admin-form-field">
-
-                    <label asp-for="ProductDescription">
-                        Product Description
-                    </label>
-
-                    <textarea asp-for="ProductDescription"
-                              rows="5"
-                              placeholder="Describe this physical edition..."></textarea>
-
-                    <span asp-validation-for="ProductDescription"
-                          class="admin-field-error">
-                    </span>
-
-                </div>
+            </div>
 
 
-                <!-- ACTIONS -->
+            <!-- STOCK -->
 
-                <div class="admin-form-actions">
+            <div class="admin-form-field">
 
-                    <button type="submit"
-                            class="admin-button primary">
+                <label asp-for="Stock">
+                    Initial Stock
+                </label>
 
-                        Create Product
+                <input asp-for="Stock"
+                       type="number"
+                       min="0"
+                       placeholder="0" />
 
-                    </button>
+                <span asp-validation-for="Stock"
+                      class="admin-field-error">
+                </span>
+
+            </div>
 
 
-                    <a asp-action="Products"
-                       class="admin-button secondary">
+            <!-- DESCRIPTION -->
 
-                        Cancel
+            <div class="admin-form-field">
 
-                    </a>
+                <label asp-for="ProductDescription">
+                    Product Description
+                </label>
 
-                </div>
+                <textarea asp-for="ProductDescription"
+                          rows="5"
+                          placeholder="Describe this physical edition..."></textarea>
 
-            </form>
+                <span asp-validation-for="ProductDescription"
+                      class="admin-field-error">
+                </span>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="admin-form-actions">
+
+                <button type="submit"
+                        class="admin-button primary">
+
+                    Create Product
+
+                </button>
+
+
+                <a asp-action="Products"
+                   class="admin-button secondary">
+
+                    Cancel
+
+                </a>
+
+            </div>
 
         </section>
 
-
-        <!-- =================================================
-             SIDE INFO
-             ================================================= -->
-
-        <aside class="admin-help-card">
-
-            <span class="admin-eyebrow">
-                PRODUCT CREATION
-            </span>
-
-            <h3>Before you create</h3>
-
-            <div class="admin-help-item">
-
-                <strong>01</strong>
-
-                <p>
-                    A release can only have one product
-                    for each physical format.
-                </p>
-
-            </div>
-
-
-            <div class="admin-help-item">
-
-                <strong>02</strong>
-
-                <p>
-                    Stock can be updated later from
-                    Product Management.
-                </p>
-
-            </div>
-
-
-            <div class="admin-help-item">
-
-                <strong>03</strong>
-
-                <p>
-                    Creating the product will automatically
-                    create a modification record.
-                </p>
-
-            </div>
-
-        </aside>
-
-    </div>
+    </form>
 
 </div>
 
