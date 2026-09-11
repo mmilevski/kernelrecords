@@ -1,0 +1,307 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage catalog, inventory and store operations.
+            </p>
+
+        </div>
+
+
+        <div class="admin-header-actions">
+
+            <a asp-action="CreateRelease"
+               class="admin-button secondary">
+
+                <span>♪</span>
+                New Release
+
+            </a>
+
+
+            <a asp-action="CreateProduct"
+               class="admin-button primary">
+
+                <span>＋</span>
+                New Product
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="admin-alert success">
+
+            <span>✓</span>
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="admin-alert danger">
+
+            <span>!</span>
+
+            @TempData["Error"]
+
+        </div>
+    }
+
+
+    <!-- =====================================================
+         STATISTICS
+         ===================================================== -->
+
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat-card">
+
+            <span class="admin-stat-label">
+                PRODUCTS
+            </span>
+
+            <strong>
+                @ViewBag.ProductCount
+            </strong>
+
+            <p>
+                Physical products in the store
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card">
+
+            <span class="admin-stat-label">
+                RELEASES
+            </span>
+
+            <strong>
+                @ViewBag.ReleaseCount
+            </strong>
+
+            <p>
+                Albums and singles in the catalog
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card warning">
+
+            <span class="admin-stat-label">
+                LOW STOCK
+            </span>
+
+            <strong>
+                @ViewBag.LowStockCount
+            </strong>
+
+            <p>
+                Products with 5 or fewer remaining
+            </p>
+
+        </div>
+
+
+        <div class="admin-stat-card danger">
+
+            <span class="admin-stat-label">
+                OUT OF STOCK
+            </span>
+
+            <strong>
+                @ViewBag.OutOfStockCount
+            </strong>
+
+            <p>
+                Products requiring restocking
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CATALOG MANAGEMENT
+         ===================================================== -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+
+            <div>
+
+                <span class="admin-eyebrow">
+                    CATALOG MANAGEMENT
+                </span>
+
+                <h2>Releases & Products</h2>
+
+                <p>
+                    Create music releases and manage their physical formats.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-action-grid">
+
+            <!-- CREATE RELEASE -->
+
+            <a asp-action="CreateRelease"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ♪
+                </div>
+
+                <div>
+
+                    <h3>Create Release</h3>
+
+                    <p>
+                        Create an album or single,
+                        assign artists and add album tracks.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- CREATE PRODUCT -->
+
+            <a asp-action="CreateProduct"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ＋
+                </div>
+
+                <div>
+
+                    <h3>Create Product</h3>
+
+                    <p>
+                        Add vinyl, CD or cassette
+                        editions to an existing release.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- MANAGE PRODUCTS -->
+
+            <a asp-action="Products"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ◫
+                </div>
+
+                <div>
+
+                    <h3>Manage Products</h3>
+
+                    <p>
+                        Update pricing, inventory,
+                        descriptions and discounts.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+            <a asp-action="Artists"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ♫
+                </div>
+
+                <div>
+
+                    <h3>Manage Artists</h3>
+
+                    <p>
+                        Create and edit artist profiles,
+                        descriptions and photos.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <a asp-action="Releases"
+               class="admin-action-card">
+
+                <div class="admin-action-icon">
+                    ◉
+                </div>
+
+                <div>
+
+                    <h3>Manage Releases</h3>
+
+                    <p>
+                        Browse and edit albums and singles
+                        in the catalog.
+                    </p>
+
+                </div>
+
+                <span class="admin-action-arrow">
+                    →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

@@ -1,0 +1,128 @@
+﻿@model IEnumerable<KernelRecordsMVC.Models.Release>
+
+@{
+    ViewData["Title"] = "Manage Releases";
+}
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+
+            <a asp-action="Index"
+               class="admin-back-link">
+                ← Dashboard
+            </a>
+
+            <span class="admin-eyebrow">
+                CATALOG MANAGEMENT
+            </span>
+
+            <h1>Releases</h1>
+
+            <p>
+                Manage albums and singles in the catalog.
+            </p>
+
+        </div>
+
+
+        <a asp-action="CreateRelease"
+           class="admin-button primary">
+            ＋ New Release
+        </a>
+
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="admin-alert success">
+            ✓ @TempData["Success"]
+        </div>
+    }
+
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Release</th>
+                    <th>Artist</th>
+                    <th>Genre</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var release in Model)
+                {
+                    var mainArtist =
+                        release.ReleaseArtists
+                            .OrderBy(x => x.ReleaseOrdinal)
+                            .FirstOrDefault();
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+                                @release.Title
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            @(mainArtist?.Artist.ArtistName
+                              ?? "Unknown")
+
+                        </td>
+
+
+                        <td>
+                            @release.Genre
+                        </td>
+
+
+                        <td>
+                            @release.ReleaseDate.ToString("yyyy-MM-dd")
+                        </td>
+
+
+                        <td class="admin-table-actions">
+
+                            <a asp-action="EditRelease"
+                               asp-route-id="@release.ReleaseId"
+                               class="admin-button secondary">
+                                Edit
+                            </a>
+
+                            <a asp-controller="Release"
+                               asp-action="Details"
+                               asp-route-id="@release.ReleaseId"
+                               class="admin-button secondary">
+                                View
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
